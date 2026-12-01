@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;
+    --font-fr: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-ar);
+  }
+
+  html[dir="ltr"] body {
+    font-family: var(--font-fr);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.font-latin {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-mono-nums {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark obsidian marble surface texture */
+.bg-dark-marble {
+  background-color: #0F0F0F;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(245, 176, 20, 0.055) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 60%, rgba(255, 209, 92, 0.035) 0%, transparent 55%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.018) 0%, transparent 38%, rgba(255, 255, 255, 0.012) 65%, transparent 100%);
+}
+
+.gold-glow-btn {
+  box-shadow: 0 4px 20px -2px rgba(245, 176, 20, 0.32);
+}
+
+.gold-glow-btn:hover {
+  box-shadow: 0 6px 26px 0px rgba(245, 176, 20, 0.48);
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0F0F0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F5B014;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Fromageli | فرمجلي",
+  "description": "أصل الكسرة المحشية وساندويتش الثلاث أجبان في باتنة - The Home of Stuffed Kesra & Trois Fromages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
