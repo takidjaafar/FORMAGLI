@@ -16,7 +16,7 @@ export interface MenuItem {
   description: BilingualText;
   priceDzd: number;
   image?: string;
-  visualType?: 'drink-citron' | 'drink-soda';
+  visualType?: 'combo-duo' | 'combo-famille';
   tag?: BilingualText;
   isSignature?: boolean;
 }
@@ -46,6 +46,8 @@ export interface CartTotals {
   deliveryFeeDzd: number;
   totalDzd: number;
   freeDeliveryThresholdDzd: number;
+  minOrderDzd: number;
+  belowMinimumOrder: boolean;
 }
 
 export interface Review {

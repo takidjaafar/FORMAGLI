@@ -1,6 +1,6 @@
 import React from 'react';
-import { Star } from 'lucide-react';
-import { CUSTOMER_REVIEWS } from '../data/restaurantData';
+import { ExternalLink, Star } from 'lucide-react';
+import { CUSTOMER_REVIEWS, RESTAURANT_INFO } from '../data/restaurantData';
 import { Language } from '../types/menu';
 
 interface ReviewsSectionProps {
@@ -9,6 +9,7 @@ interface ReviewsSectionProps {
 
 export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
   const isAr = lang === 'ar';
+  const hasGoogleReviewsUrl = Boolean(RESTAURANT_INFO.googleReviewsUrl.trim());
 
   return (
     <section
@@ -22,17 +23,21 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
               {isAr ? 'آراء زبائننا في الجزائر العاصمة' : 'AVIS DE NOS CLIENTS À ALGER'}
             </p>
             <h2 className="mt-2 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              {isAr ? 'تجارب حقيقية بطعم الفرماج الذائب' : 'Ils ont goûté, ils recommandent'}
+              {isAr ? 'تجارب بطعم الفرماج الذائب' : 'Ils ont goûté, ils recommandent'}
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#FFD15C]">
-            <Star className="h-4 w-4 fill-[#F5B014] text-[#F5B014]" aria-hidden="true" />
-            <span className="font-mono-nums">4.9 / 5</span>
-            <span className="text-[#E0E0E0]/75">
-              {isAr ? '· بناءً على +420 تقييم محلي' : '· Basé sur +420 avis locaux'}
-            </span>
-          </div>
+          {hasGoogleReviewsUrl && (
+            <a
+              href={RESTAURANT_INFO.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[#F5B014]/60 bg-[#1A1A1A] px-4 py-2.5 text-xs font-bold text-[#FFD15C] transition-colors hover:border-[#FFD15C] hover:bg-[#F5B014]/15"
+            >
+              <span>{isAr ? 'شوف كل التقييمات على قوقل' : 'Voir tous les avis Google'}</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">

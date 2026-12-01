@@ -1,6 +1,8 @@
 import React from 'react';
+import { MessageCircle } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 import { Language } from '../types/menu';
+import { buildWhatsAppUrl } from '../utils/orderLogic';
 
 interface FooterProps {
   lang: Language;
@@ -9,11 +11,15 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
   const isAr = lang === 'ar';
+  const whatsappUrl = buildWhatsAppUrl(
+    RESTAURANT_INFO.whatsappNumber,
+    isAr ? 'السلام عليكم، أريد الطلب من مطعم فرمجلي' : 'Bonjour, je souhaite commander chez Fromageli'
+  );
 
   return (
     <footer className="border-t border-white/10 bg-[#0A0A0A] pb-20 pt-12 md:pb-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Brand */}
           <div>
             <div className="text-xl font-extrabold text-white">
@@ -28,41 +34,66 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
             </p>
           </div>
 
-          {/* Navigation & Contact */}
+          {/* Address & Phone */}
           <div className="space-y-2 text-sm text-[#E0E0E0]/85">
             <p className="font-bold text-white">
               {isAr ? 'العنوان والاتصال' : 'Adresse & Contact'}
             </p>
             <p>
-              {isAr
-                ? `${RESTAURANT_INFO.addressAr} | ${RESTAURANT_INFO.addressFr}`
-                : `${RESTAURANT_INFO.addressFr} | ${RESTAURANT_INFO.addressAr}`}
-            </p>
-            <p className="flex flex-wrap items-center gap-3">
               <a
-                href={`tel:${RESTAURANT_INFO.whatsappNumber}`}
+                href={RESTAURANT_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-4 hover:text-[#FFD15C] hover:underline"
+              >
+                {isAr
+                  ? `${RESTAURANT_INFO.addressAr} | ${RESTAURANT_INFO.addressFr}`
+                  : `${RESTAURANT_INFO.addressFr} | ${RESTAURANT_INFO.addressAr}`}
+              </a>
+            </p>
+            <p>
+              <a
+                href={`tel:+${RESTAURANT_INFO.whatsappNumber}`}
                 dir="ltr"
                 className="font-mono-nums font-semibold text-[#FFD15C] hover:underline"
               >
                 {RESTAURANT_INFO.displayPhone}
               </a>
-              <span className="text-white/25" aria-hidden="true">·</span>
-              <a
-                href={RESTAURANT_INFO.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-[#E0E0E0] underline-offset-4 hover:text-[#FFD15C] hover:underline"
-              >
-                {isAr ? 'احصل على الاتجاهات' : 'Itinéraire Google Maps'}
-              </a>
             </p>
           </div>
 
-          {/* Social Media Links + Language Mirror */}
+          {/* Opening Hours */}
+          <div className="space-y-2 text-sm text-[#E0E0E0]/85">
+            <p className="font-bold text-white">
+              {isAr ? 'ساعات العمل' : 'Horaires d’ouverture'}
+            </p>
+            <ul className="space-y-1 text-xs">
+              {RESTAURANT_INFO.hours.map((slot, i) => (
+                <li key={i} className="flex items-center justify-between gap-2 md:justify-start">
+                  <span className="font-semibold text-white">{slot.days[lang]}:</span>
+                  <span dir="ltr" className="font-mono-nums text-[#FFD15C]">
+                    {slot.time[lang]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Social Links, WhatsApp Button & Language Mirror */}
           <div className="flex flex-col justify-between gap-4 md:items-end">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-extrabold text-[#0F0F0F] transition-opacity hover:opacity-90"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>{isAr ? 'اطلب عبر واتساب' : 'Commander sur WhatsApp'}</span>
+            </a>
+
             <div className="flex flex-wrap items-center gap-4 text-sm font-semibold text-[#E0E0E0]">
               <a
-                href="https://instagram.com"
+                href={RESTAURANT_INFO.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-[#FFD15C]"
@@ -71,7 +102,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
               </a>
               <span className="text-white/20" aria-hidden="true">·</span>
               <a
-                href="https://facebook.com"
+                href={RESTAURANT_INFO.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-[#FFD15C]"
@@ -80,7 +111,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
               </a>
               <span className="text-white/20" aria-hidden="true">·</span>
               <a
-                href="https://tiktok.com"
+                href={RESTAURANT_INFO.social.tiktok}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-[#FFD15C]"

@@ -1,3 +1,4 @@
+import { DELIVERY_CONFIG } from '../data/restaurantData';
 import {
   CartItem,
   CartTotals,
@@ -9,8 +10,28 @@ import {
   OrderValidationErrors,
 } from '../types/menu';
 
-export const DELIVERY_FEE_DZD = 200;
-export const FREE_DELIVERY_THRESHOLD_DZD = 2500;
+export const DELIVERY_FEE_DZD = DELIVERY_CONFIG.deliveryFeeDzd;
+export const FREE_DELIVERY_THRESHOLD_DZD = DELIVERY_CONFIG.freeDeliveryThresholdDzd;
+export const MIN_ORDER_DZD = DELIVERY_CONFIG.minOrderDzd;
+
+export function getRestaurantOpenStatus(now: Date = new Date()): {
+  isOpen: boolean;
+  nextOpenText: { ar: string; fr: string };
+} {
+  const day = now.getDay(); // 0 = Sun, 5 = Fri, 6 = Sat
+  const hour = now.getHours();
+  const isFriday = day === 5;
+  const openHour = isFriday ? 14 : 11;
+
+  // Open from openHour:00 until 00:00 (23:59)
+  const isOpen = hour >= openHour && hour < 24;
+
+  const nextOpenText = isFriday
+    ? { ar: 'يفتح الجمعة الساعة 14:00', fr: 'Ouvre vendredi à 14:00' }
+    : { ar: 'يفتح اليوم الساعة 11:00', fr: 'Ouvre à 11:00' };
+
+  return { isOpen, nextOpenText };
+}
 
 export function filterMenuItems(items: MenuItem[], category: MenuCategory): MenuItem[] {
   if (category === 'all') {
@@ -53,9 +74,16 @@ export function calculateCartTotals(
   const subtotalDzd = cart.reduce((sum, entry) => sum + entry.item.priceDzd * entry.quantity, 0);
 
   let deliveryFeeDzd = 0;
-  if (fulfillmentType === 'delivery' && subtotalDzd > 0 && subtotalDzd < FREE_DELIVERY_THRESHOLD_DZD) {
+  if (
+    fulfillmentType === 'delivery' &&
+    subtotalDzd > 0 &&
+    subtotalDzd < FREE_DELIVERY_THRESHOLD_DZD
+  ) {
     deliveryFeeDzd = DELIVERY_FEE_DZD;
   }
+
+  const belowMinimumOrder =
+    fulfillmentType === 'delivery' && subtotalDzd > 0 && subtotalDzd < MIN_ORDER_DZD;
 
   return {
     itemCount,
@@ -63,6 +91,8 @@ export function calculateCartTotals(
     deliveryFeeDzd,
     totalDzd: subtotalDzd + deliveryFeeDzd,
     freeDeliveryThresholdDzd: FREE_DELIVERY_THRESHOLD_DZD,
+    minOrderDzd: MIN_ORDER_DZD,
+    belowMinimumOrder,
   };
 }
 
@@ -83,8 +113,8 @@ export function validateOrderForm(
   if (!/^(?:\+?213|0)?[567]\d{8}$/.test(cleanPhone) && !/^\d{9,13}$/.test(cleanPhone)) {
     errors.phone =
       lang === 'ar'
-        ? 'يرجى إدخال رقم هاتف جزائري صحيح (مثال: 0550123456)'
-        : 'Numéro de téléphone invalide (ex: 0550123456)';
+        ? 'يرجى إدخال رقم هاتف جزائري صحيح (مثال: 0672690470)'
+        : 'Numéro de téléphone invalide (ex: 0672690470)';
   }
 
   if (form.fulfillmentType === 'delivery' && trimmedAddress.length < 5) {
@@ -129,8 +159,8 @@ export function formatWhatsAppReceipt(
         ? 'توصيل للمنزل (باب الزوار، الجزائر)'
         : 'Livraison à domicile (Bab Ezzouar, Alger)'
       : lang === 'ar'
-        ? 'استلام من المحل'
-        : 'Retrait sur place';
+        ? 'استلام من المحل (مجاني)'
+        : 'Retrait sur place (Gratuit)';
 
   if (lang === 'ar') {
     lines.push(`المجموع الفرعي: ${totals.subtotalDzd} ${currency}`);
@@ -167,7 +197,10 @@ export function formatWhatsAppReceipt(
   return lines.join('\n');
 }
 
-export function buildWhatsAppUrl(phoneNumber: string, message: string): string {
+export function buildWhatsAppUrl(phoneNumber: string, message?: string): string {
   const sanitizedPhone = phoneNumber.replace(/\D/g, '');
+  if (!message) {
+    return `https://wa.me/${sanitizedPhone}`;
+  }
   return `https://wa.me/${sanitizedPhone}?text=${encodeURIComponent(message)}`;
 }

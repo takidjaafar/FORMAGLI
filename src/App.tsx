@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { CartDrawer } from './components/CartDrawer';
 import { CombosSection } from './components/CombosSection';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
+import { HowToOrderSection } from './components/HowToOrderSection';
 import { LocationSection } from './components/LocationSection';
 import { MenuSection } from './components/MenuSection';
 import { MobileBottomBar } from './components/MobileBottomBar';
@@ -27,6 +29,10 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title =
+      lang === 'ar'
+        ? 'Fromageli | فرمجلي - كسرة محشية في باب الزوار'
+        : 'Fromageli | فرمجلي - Kesra Farcie à Bab Ezzouar';
   }, [lang]);
 
   const totals = calculateCartTotals(cart, 'delivery');
@@ -87,10 +93,14 @@ export default function App() {
 
         <ReviewsSection lang={lang} />
 
+        <HowToOrderSection lang={lang} />
+
         <LocationSection lang={lang} />
       </main>
 
       <Footer lang={lang} onToggleLanguage={setLang} />
+
+      <FloatingWhatsApp lang={lang} />
 
       <MobileBottomBar
         lang={lang}

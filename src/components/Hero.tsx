@@ -1,7 +1,8 @@
-import React from 'react';
-import { ArrowDownLeft, ArrowDownRight, Languages, MessageCircle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowDownLeft, ArrowDownRight, Clock, Languages, MessageCircle } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
 import { Language } from '../types/menu';
+import { getRestaurantOpenStatus } from '../utils/orderLogic';
 
 interface HeroProps {
   lang: Language;
@@ -15,13 +16,20 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenWhatsAppCart,
 }) => {
   const isAr = lang === 'ar';
+  const [openStatus, setOpenStatus] = useState(() => getRestaurantOpenStatus(new Date()));
+
+  useEffect(() => {
+    const updateStatus = () => setOpenStatus(getRestaurantOpenStatus(new Date()));
+    const interval = setInterval(updateStatus, 60000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section
       id="hero"
       className="relative isolate flex min-h-[84vh] items-center overflow-hidden border-b border-white/10 bg-[#0F0F0F]"
     >
-      {/* Full-bleed Culinary Backdrop */}
+      {/* بدل بصورة حقيقية */}
       <img
         src={RESTAURANT_INFO.heroImage}
         alt={
@@ -29,6 +37,9 @@ export const Hero: React.FC<HeroProps> = ({
             ? 'كسرة محشية باللحم المفروم وصوص الثلاث أجبان الذائب من مطعم فرمجلي'
             : 'Kesra farcie croustillante à la viande hachée et sauce trois fromages fondante Fromageli'
         }
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
         referrerPolicy="no-referrer"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
       />
@@ -52,13 +63,33 @@ export const Hero: React.FC<HeroProps> = ({
       />
 
       <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
-        {/* Top Utility Strip inside Hero: Location Marker + Language Toggle */}
+        {/* Top Utility Strip inside Hero: Live Open/Closed Status + Location + Language Toggle */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
-          <p className="text-xs font-medium tracking-wide text-[#E0E0E0] sm:text-sm">
-            {isAr
-              ? 'باب الزوار، الجزائر العاصمة · أصل الكسرة المحشية وساندويتش الثلاث أجبان'
-              : 'Bab Ezzouar, Alger (16042) · Spécialiste Kesra Farcie & Trois Fromages'}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium tracking-wide text-[#E0E0E0] sm:text-sm">
+            <span
+              data-testid="open-status-badge"
+              className={`inline-flex items-center gap-1.5 font-bold ${
+                openStatus.isOpen ? 'text-emerald-400' : 'text-amber-300'
+              }`}
+            >
+              <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>
+                {openStatus.isOpen
+                  ? isAr
+                    ? 'مفتوح الآن'
+                    : 'Ouvert maintenant'
+                  : isAr
+                    ? `مغلق الآن · ${openStatus.nextOpenText.ar}`
+                    : `Fermé · ${openStatus.nextOpenText.fr}`}
+              </span>
+            </span>
+            <span className="text-white/30" aria-hidden="true">·</span>
+            <span>
+              {isAr
+                ? 'باب الزوار، الجزائر العاصمة'
+                : 'Bab Ezzouar, Alger (16042)'}
+            </span>
+          </div>
 
           <div
             role="group"
@@ -112,13 +143,14 @@ export const Hero: React.FC<HeroProps> = ({
             )}
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E0E0E0] sm:text-lg">
+          {/* Concise single-line subtitle */}
+          <p className="mt-5 text-base font-medium leading-relaxed text-[#E0E0E0] sm:text-lg">
             {isAr
-              ? 'عجينة سميد طازجة تُخبز لحظة بلحظة، لحوم مشوية على الصاج، وخلطة الثلاث أجبان الساخنة التي تمنحك قرمشة ذهبية وطعماً لا يُنسى في قلب باب الزوار.'
-              : 'Pâte de semoule pétrie chaque matin, viandes grillées à la plancha minute et notre sauce signature Trois Fromages servie brûlante au cœur de Bab Ezzouar, Alger.'}
+              ? 'كسرة على أصولها، فرماج يذوب، توصيل سريع في باب الزوار.'
+              : 'Kesra authentique, fromage fondant, livraison rapide à Bab Ezzouar.'}
           </p>
 
-          {/* Dual CTAs */}
+          {/* Dual CTAs Only */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#menu"
@@ -142,13 +174,13 @@ export const Hero: React.FC<HeroProps> = ({
             </button>
           </div>
 
-          {/* Unboxed Typographic Trust Markers (Zero-Pill Discipline) */}
+          {/* Unboxed Typographic Trust Markers */}
           <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/10 pt-6 text-sm font-medium text-[#E0E0E0]">
             <span>{isAr ? 'عجينة طازجة يومياً' : 'Pâte fraîche du jour'}</span>
             <span className="text-[#F5B014]" aria-hidden="true">•</span>
             <span>{isAr ? 'أجبان فاخرة 100%' : '100% vrais fromages'}</span>
             <span className="text-[#F5B014]" aria-hidden="true">•</span>
-            <span>{isAr ? 'تحضير سريع خلال 8 دقائق' : 'Prêt en 8 minutes'}</span>
+            <span>{isAr ? 'تحضير سريع عند الطلب' : 'Préparation minute'}</span>
           </div>
         </div>
       </div>

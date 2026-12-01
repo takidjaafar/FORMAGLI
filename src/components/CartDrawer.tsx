@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  AlertCircle,
   Check,
   Copy,
   ExternalLink,
@@ -77,10 +78,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   }
 
   const totals = calculateCartTotals(cart, form.fulfillmentType);
+  const remainingForMinOrder = Math.max(0, totals.minOrderDzd - totals.subtotalDzd);
 
   const handleSubmitOrder = (e: React.FormEvent) => {
     e.preventDefault();
-    if (cart.length === 0) return;
+    if (cart.length === 0 || totals.belowMinimumOrder) return;
 
     const validationErrors = validateOrderForm(form, lang);
     setErrors(validationErrors);
@@ -113,7 +115,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"
       role="presentation"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
@@ -121,11 +123,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         }
       }}
     >
+      {/* Always slides/opens from the right side */}
       <div
         role="dialog"
         aria-modal="true"
         aria-label={isAr ? 'سلة الطلبات وإرسال الطلب عبر واتساب' : 'Panier et commande WhatsApp'}
-        className="flex h-full w-full max-w-md flex-col border-s border-white/15 bg-[#121212] text-white shadow-2xl"
+        className="fixed inset-y-0 right-0 flex h-full w-full max-w-md flex-col border-l border-white/15 bg-[#121212] text-white shadow-2xl"
       >
         {/* Drawer Header */}
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
@@ -251,6 +254,29 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           ) : (
             /* Populated Cart + Checkout Form */
             <form id="whatsapp-checkout-form" onSubmit={handleSubmitOrder} className="space-y-6">
+              {/* Minimum Order Warning Banner */}
+              {totals.belowMinimumOrder && (
+                <div
+                  role="status"
+                  data-testid="min-order-warning"
+                  className="flex items-start gap-2.5 rounded-xl border border-amber-400/50 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-200"
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD15C]" aria-hidden="true" />
+                  <div>
+                    <p className="font-bold text-[#FFD15C]">
+                      {isAr
+                        ? `الحد الأدنى للطلب للتوصيل هو ${totals.minOrderDzd} دج`
+                        : `Minimum de commande en livraison : ${totals.minOrderDzd} DZD`}
+                    </p>
+                    <p className="mt-0.5">
+                      {isAr
+                        ? `أضف منتجات بقيمة ${remainingForMinOrder} دج لإتمام التوصيل، أو اختر الاستلام من المحل مجاناً.`
+                        : `Ajoutez ${remainingForMinOrder} DZD pour la livraison, ou choisissez le retrait gratuit sur place.`}
+                    </p>
+                  </div>
+                </div>
+              )}
+
               {/* Items List */}
               <div className="space-y-4">
                 {cart.map(({ item, quantity, note }) => (
@@ -351,7 +377,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         : 'text-[#E0E0E0] hover:text-white'
                     }`}
                   >
-                    {isAr ? 'توصيل (باب الزوار / الجزائر)' : 'Livraison (Bab Ezzouar / Alger)'}
+                    {isAr ? 'توصيل (باب الزوار / الجزائر)' : 'Livraison (Bab Ezzouar)'}
                   </button>
                   <button
                     type="button"
@@ -366,7 +392,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         : 'text-[#E0E0E0] hover:text-white'
                     }`}
                   >
-                    {isAr ? 'استلام من المحل' : 'Retrait sur place'}
+                    {isAr ? 'استلام من المحل (مجاني)' : 'Retrait sur place (Gratuit)'}
                   </button>
                 </div>
               </div>
@@ -414,7 +440,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       setForm((prev) => ({ ...prev, phone: e.target.value }));
                       setErrors((prev) => ({ ...prev, phone: undefined }));
                     }}
-                    placeholder="0550 12 34 56"
+                    placeholder="0672 69 04 70"
                     className="font-mono-nums w-full rounded-lg border border-white/15 bg-[#0F0F0F] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#F5B014] focus:outline-none"
                   />
                   {errors.phone && (
@@ -494,11 +520,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <button
               type="submit"
               form="whatsapp-checkout-form"
-              className="gold-glow-btn mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#F5B014] px-5 py-3.5 text-sm font-extrabold text-[#0F0F0F] transition-colors hover:bg-[#FFD15C]"
+              disabled={totals.belowMinimumOrder}
+              className={`mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-extrabold transition-colors ${
+                totals.belowMinimumOrder
+                  ? 'cursor-not-allowed bg-white/15 text-white/45'
+                  : 'gold-glow-btn bg-[#F5B014] text-[#0F0F0F] hover:bg-[#FFD15C]'
+              }`}
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>
-                {isAr ? 'إرسال الطلب عبر واتساب' : 'Envoyer la commande sur WhatsApp'}
+                {isAr ? 'إتمام الطلب عبر واتساب' : 'Envoyer la commande sur WhatsApp'}
               </span>
             </button>
           </div>
