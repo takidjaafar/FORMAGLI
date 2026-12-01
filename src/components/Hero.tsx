@@ -56,8 +56,8 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
           <p className="text-xs font-medium tracking-wide text-[#E0E0E0] sm:text-sm">
             {isAr
-              ? 'باتنة، شارع الاستقلال · أصل الكسرة المحشية وساندويتش الثلاث أجبان'
-              : 'Batna, Avenue de l’Indépendance · Spécialiste Kesra Farcie & Trois Fromages'}
+              ? 'باب الزوار، الجزائر العاصمة · أصل الكسرة المحشية وساندويتش الثلاث أجبان'
+              : 'Bab Ezzouar, Alger (16042) · Spécialiste Kesra Farcie & Trois Fromages'}
           </p>
 
           <div
@@ -114,8 +114,8 @@ export const Hero: React.FC<HeroProps> = ({
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E0E0E0] sm:text-lg">
             {isAr
-              ? 'عجينة سميد طازجة تُخبز لحظة بلحظة، لحوم مشوية على الصاج، وخلطة الثلاث أجبان الساخنة التي تمنحك قرمشة ذهبية وطعماً لا يُنسى في قلب باتنة.'
-              : 'Pâte de semoule pétrie chaque matin, viandes grillées à la plancha minute et notre sauce signature Trois Fromages servie brûlante au cœur de Batna.'}
+              ? 'عجينة سميد طازجة تُخبز لحظة بلحظة، لحوم مشوية على الصاج، وخلطة الثلاث أجبان الساخنة التي تمنحك قرمشة ذهبية وطعماً لا يُنسى في قلب باب الزوار.'
+              : 'Pâte de semoule pétrie chaque matin, viandes grillées à la plancha minute et notre sauce signature Trois Fromages servie brûlante au cœur de Bab Ezzouar, Alger.'}
           </p>
 
           {/* Dual CTAs */}

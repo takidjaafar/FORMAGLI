@@ -90,8 +90,8 @@ export function validateOrderForm(
   if (form.fulfillmentType === 'delivery' && trimmedAddress.length < 5) {
     errors.address =
       lang === 'ar'
-        ? 'يرجى إدخال عنوان التوصيل في باتنة بالتفصيل'
-        : 'Veuillez préciser votre adresse de livraison à Batna';
+        ? 'يرجى إدخال عنوان التوصيل في باب الزوار أو الجزائر العاصمة بالتفصيل'
+        : 'Veuillez préciser votre adresse de livraison à Bab Ezzouar / Alger';
   }
 
   return errors;
@@ -107,7 +107,7 @@ export function formatWhatsAppReceipt(
   const header =
     lang === 'ar'
       ? '🧀 *طلب جديد — مطعم فرمجلي (Fromageli)*'
-      : '🧀 *Nouvelle Commande — Fromageli (Batna)*';
+      : '🧀 *Nouvelle Commande — Fromageli (Bab Ezzouar)*';
 
   const lines: string[] = [header, '--------------------------------'];
 
@@ -126,8 +126,8 @@ export function formatWhatsAppReceipt(
   const fulfillmentLabel =
     form.fulfillmentType === 'delivery'
       ? lang === 'ar'
-        ? 'توصيل للمنزل (Batna)'
-        : 'Livraison à domicile (Batna)'
+        ? 'توصيل للمنزل (باب الزوار، الجزائر)'
+        : 'Livraison à domicile (Bab Ezzouar, Alger)'
       : lang === 'ar'
         ? 'استلام من المحل'
         : 'Retrait sur place';

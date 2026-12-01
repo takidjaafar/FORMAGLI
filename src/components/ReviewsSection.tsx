@@ -19,7 +19,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold tracking-wider text-[#F5B014]">
-              {isAr ? 'آراء زبائننا في باتنة' : 'AVIS DE NOS CLIENTS À BATNA'}
+              {isAr ? 'آراء زبائننا في الجزائر العاصمة' : 'AVIS DE NOS CLIENTS À ALGER'}
             </p>
             <h2 className="mt-2 text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
               {isAr ? 'تجارب حقيقية بطعم الفرماج الذائب' : 'Ils ont goûté, ils recommandent'}

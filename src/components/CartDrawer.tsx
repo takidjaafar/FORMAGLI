@@ -351,7 +351,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         : 'text-[#E0E0E0] hover:text-white'
                     }`}
                   >
-                    {isAr ? 'توصيل (باتنة)' : 'Livraison (Batna)'}
+                    {isAr ? 'توصيل (باب الزوار / الجزائر)' : 'Livraison (Bab Ezzouar / Alger)'}
                   </button>
                   <button
                     type="button"
@@ -430,7 +430,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       htmlFor="customer-address"
                       className="mb-1.5 block text-xs font-semibold text-[#E0E0E0]"
                     >
-                      {isAr ? 'عنوان التوصيل في باتنة' : 'Adresse de livraison à Batna'}
+                      {isAr ? 'عنوان التوصيل في باب الزوار / الجزائر' : 'Adresse de livraison à Bab Ezzouar / Alger'}
                     </label>
                     <input
                       id="customer-address"
@@ -472,7 +472,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
               {form.fulfillmentType === 'delivery' && (
                 <div className="flex items-center justify-between">
-                  <span>{isAr ? 'التوصيل داخل باتنة' : 'Livraison Batna'}</span>
+                  <span>{isAr ? 'التوصيل (باب الزوار / الجزائر)' : 'Livraison Alger'}</span>
                   <span className="font-mono-nums font-semibold text-[#FFD15C]">
                     {totals.deliveryFeeDzd === 0
                       ? isAr

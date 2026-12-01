@@ -100,7 +100,7 @@ test('validateOrderForm enforces name, phone, and address on delivery', () => {
     {
       customerName: 'Sara Makhloufi',
       phone: '+213661234567',
-      address: 'Cité Kechida, Batna',
+      address: 'Bab Ezzouar, Alger (16042)',
       fulfillmentType: 'delivery',
     },
     'fr'
@@ -114,7 +114,7 @@ test('formatWhatsAppReceipt & buildWhatsAppUrl generate valid itemized WhatsApp 
   const form = {
     customerName: 'ياسين',
     phone: '0770112233',
-    address: 'حي الممرات، باتنة',
+    address: 'باب الزوار، الجزائر العاصمة',
     fulfillmentType: 'delivery' as const,
   };
   const totals = calculateCartTotals(cart, form.fulfillmentType);

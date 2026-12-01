@@ -1,13 +1,16 @@
-import { BatnaLandmark, MenuCategory, MenuItem, Review } from '../types/menu';
+import { MenuCategory, MenuItem, Review } from '../types/menu';
 
 export const RESTAURANT_INFO = {
   brandAr: 'فرمجلي',
   brandFr: 'Fromageli',
   whatsappNumber: '213550123456',
   displayPhone: '+213 550 12 34 56',
-  addressAr: 'شارع الاستقلال، حي الممرات بن بولعيد، باتنة 05000، الجزائر',
-  addressFr: 'Avenue de l’Indépendance, Allées Ben Boulaïd, Batna 05000, Algérie',
-  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=35.5559,6.1741',
+  addressAr: 'باب الزوار، الجزائر العاصمة',
+  addressFr: 'Bab Ezzouar, Alger (16042)',
+  coordinatesDisplay: '36°43\'02.1"N 3°11\'31.4"E',
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=36.717250,3.192056',
+  googleMapsEmbedUrl:
+    'https://maps.google.com/maps?q=36.717250,3.192056&t=&z=16&ie=UTF8&iwloc=&output=embed',
   heroImage: '/src/assets/images/hero_stuffed_kesra_1796136939638.jpg',
   hours: [
     {
@@ -68,12 +71,12 @@ export const MENU_ITEMS: MenuItem[] = [
       fr: 'Kesra Merguez & Cheddar Fondu',
     },
     description: {
-      ar: 'مرقاز باتني أصيل مشوي مع فلفل مشوي وهريسة تقليدية خفيفة مع طبقة سخية من الشيدار والموزاريلا.',
+      ar: 'مرقاز تقليدي أصيل مشوي مع فلفل مشوي وهريسة منزلية خفيفة مع طبقة سخية من الشيدار والموزاريلا.',
       fr: 'Merguez artisanale grillée, poivrons rôtis, touche de harissa maison et généreux cheddar-mozzarella.',
     },
     priceDzd: 650,
     image: '/src/assets/images/kesra_merguez_1796136941548.jpg',
-    tag: { ar: 'نكهة باتنية', fr: 'Spécialité locale' },
+    tag: { ar: 'نكهة جزائرية', fr: 'Spécialité maison' },
   },
   {
     id: 'kesra-royale-mixte',
@@ -201,7 +204,7 @@ export const COMBO_OFFERS: MenuItem[] = [
     category: 'kesra',
     name: {
       ar: 'وليمة فرمجلي العائلية',
-      fr: 'Coffret Famille Batna',
+      fr: 'Coffret Famille Fromageli',
     },
     description: {
       ar: '3 كسرة محشية متنوعة + 1 ساندويتش 3 أجبان + 2 بطاطا غارقة بالفرماج + 4 مشروبات.',
@@ -265,65 +268,34 @@ export const CUSTOMER_REVIEWS: Review[] = [
   {
     id: 'rev-1',
     author: { ar: 'أمين بوزيدي', fr: 'Amine Bouzidi' },
-    neighborhood: { ar: 'حي الممرات، باتنة', fr: 'Allées Ben Boulaïd, Batna' },
+    neighborhood: { ar: 'باب الزوار، الجزائر العاصمة', fr: 'Bab Ezzouar, Alger' },
     rating: 5,
     orderedItem: { ar: 'كسرة لحم مفروم و 3 أجبان', fr: 'Kesra Viande & 3 Fromages' },
     quote: {
-      ar: 'أول مرة نذوق كسرة محشية بهذه الخفة والقرمشة! صوص الفرماج سخون وغني بزاف وما هوش ثقيل. صار عنواني الأول في باتنة.',
-      fr: 'La meilleure kesra farcie de Batna ! Croustillante dehors, ultra fondante dedans avec une vraie sauce trois fromages généreuse.',
+      ar: 'أول مرة نذوق كسرة محشية بهذه الخفة والقرمشة! صوص الفرماج سخون وغني بزاف وما هوش ثقيل. صار عنواني الأول في باب الزوار.',
+      fr: 'La meilleure kesra farcie de Bab Ezzouar ! Croustillante dehors, ultra fondante dedans avec une vraie sauce trois fromages généreuse.',
     },
   },
   {
     id: 'rev-2',
     author: { ar: 'سارة مخلوفي', fr: 'Sara Makhloufi' },
-    neighborhood: { ar: 'حي كشيدة، باتنة', fr: 'Kechida, Batna' },
+    neighborhood: { ar: 'الدار البيضاء، الجزائر العاصمة', fr: 'Dar El Beïda, Alger' },
     rating: 5,
     orderedItem: { ar: 'ساندويتش 3 أجبان سبيسيال', fr: 'Sandwich 3 Fromages Spécial' },
     quote: {
       ar: 'النظافة في المحل تفتح النفس والطلب عبر واتساب وصلني في أقل من 25 دقيقة ساخن كأنه خرج للتو من الفرن.',
-      fr: 'Hygiène impeccable et commande WhatsApp ultra rapide. Livré en 25 minutes à Kechida encore brûlant et croustillant.',
+      fr: 'Hygiène impeccable et commande WhatsApp ultra rapide. Livré en 25 minutes à Dar El Beïda encore brûlant et croustillant.',
     },
   },
   {
     id: 'rev-3',
     author: { ar: 'ياسين بن علي', fr: 'Yacine Benali' },
-    neighborhood: { ar: 'بوعقال، باتنة', fr: 'Bouakal, Batna' },
+    neighborhood: { ar: 'المحمدية، الجزائر العاصمة', fr: 'Mohammadia, Alger' },
     rating: 5,
     orderedItem: { ar: 'كسرة مرقاز حار وبوكس الثنائي', fr: 'Kesra Merguez & Pack Duo' },
     quote: {
       ar: 'كسرة المرقاز مع الشيدار الذائب عالم ثاني، والكمية مشبعة جداً مقارنة بالسعر. فريق محترم وخدمة سريعة.',
       fr: 'La Kesra Merguez au cheddar fondu est incroyable. Portions très généreuses pour le prix et accueil chaleureux.',
     },
-  },
-];
-
-export const BATNA_LANDMARKS: BatnaLandmark[] = [
-  {
-    id: 'fromageli',
-    name: { ar: 'مطعم فرمجلي (موقعنا)', fr: 'Fromageli (Notre Adresse)' },
-    distance: { ar: 'شارع الاستقلال، الممرات', fr: 'Avenue de l’Indépendance' },
-    x: 52,
-    y: 48,
-  },
-  {
-    id: 'theatre',
-    name: { ar: 'المسرح الجهوي باتنة', fr: 'Théâtre Régional de Batna' },
-    distance: { ar: '3 دقائق سيراً (240 م)', fr: '3 min à pied (240 m)' },
-    x: 34,
-    y: 35,
-  },
-  {
-    id: 'university',
-    name: { ar: 'جامعة باتنة 1 (الحاج لخضر)', fr: 'Université Batna 1' },
-    distance: { ar: '6 دقائق بالسيارة (2.1 كم)', fr: '6 min en voiture (2,1 km)' },
-    x: 78,
-    y: 28,
-  },
-  {
-    id: 'mosque',
-    name: { ar: 'مسجد أول نوفمبر', fr: 'Mosquée 1er Novembre' },
-    distance: { ar: '4 دقائق بالسيارة (1.4 كم)', fr: '4 min en voiture (1,4 km)' },
-    x: 24,
-    y: 60,
   },
 ];

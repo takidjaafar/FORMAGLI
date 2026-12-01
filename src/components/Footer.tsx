@@ -23,8 +23,8 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
             </div>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#E0E0E0]/75">
               {isAr
-                ? 'أصل الكسرة المحشية وساندويتش الثلاث أجبان في باتنة.'
-                : 'La maison de la Kesra Farcie et des sandwichs Trois Fromages à Batna.'}
+                ? 'أصل الكسرة المحشية وساندويتش الثلاث أجبان في باب الزوار، الجزائر العاصمة.'
+                : 'La maison de la Kesra Farcie et des sandwichs Trois Fromages à Bab Ezzouar, Alger.'}
             </p>
           </div>
 
@@ -33,14 +33,27 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
             <p className="font-bold text-white">
               {isAr ? 'العنوان والاتصال' : 'Adresse & Contact'}
             </p>
-            <p>{isAr ? RESTAURANT_INFO.addressAr : RESTAURANT_INFO.addressFr}</p>
             <p>
+              {isAr
+                ? `${RESTAURANT_INFO.addressAr} | ${RESTAURANT_INFO.addressFr}`
+                : `${RESTAURANT_INFO.addressFr} | ${RESTAURANT_INFO.addressAr}`}
+            </p>
+            <p className="flex flex-wrap items-center gap-3">
               <a
                 href={`tel:${RESTAURANT_INFO.whatsappNumber}`}
                 dir="ltr"
                 className="font-mono-nums font-semibold text-[#FFD15C] hover:underline"
               >
                 {RESTAURANT_INFO.displayPhone}
+              </a>
+              <span className="text-white/25" aria-hidden="true">·</span>
+              <a
+                href={RESTAURANT_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#E0E0E0] underline-offset-4 hover:text-[#FFD15C] hover:underline"
+              >
+                {isAr ? 'احصل على الاتجاهات' : 'Itinéraire Google Maps'}
               </a>
             </p>
           </div>
@@ -85,7 +98,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
                 {isAr ? 'Version Française' : 'النسخة العربية'}
               </button>
               <span aria-hidden="true">·</span>
-              <span>© {new Date().getFullYear()} Fromageli Batna</span>
+              <span>© {new Date().getFullYear()} Fromageli Alger</span>
             </div>
           </div>
         </div>

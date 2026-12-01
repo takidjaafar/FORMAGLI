@@ -29,8 +29,8 @@ export const CombosSection: React.FC<CombosSectionProps> = ({ lang, onAddToCart 
           </div>
           <p className="max-w-md text-sm text-[#E0E0E0]/85">
             {isAr
-              ? 'وجبات مجمعة مع البطاطا المقلية بصوص الأجبان الثلاثة والمشروبات الباردة بأفضل قيمة في باتنة.'
-              : 'Formules complètes avec frites sauce 3 fromages et boissons fraîches au meilleur prix à Batna.'}
+              ? 'وجبات مجمعة مع البطاطا المقلية بصوص الأجبان الثلاثة والمشروبات الباردة بأفضل قيمة في باب الزوار.'
+              : 'Formules complètes avec frites sauce 3 fromages et boissons fraîches au meilleur prix à Bab Ezzouar, Alger.'}
           </p>
         </div>
 

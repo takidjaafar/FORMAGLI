@@ -56,11 +56,3 @@ export interface Review {
   quote: BilingualText;
   orderedItem: BilingualText;
 }
-
-export interface BatnaLandmark {
-  id: string;
-  name: BilingualText;
-  distance: BilingualText;
-  x: number;
-  y: number;
-}
