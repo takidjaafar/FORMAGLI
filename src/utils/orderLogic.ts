@@ -14,21 +14,27 @@ export const DELIVERY_FEE_DZD = DELIVERY_CONFIG.deliveryFeeDzd;
 export const FREE_DELIVERY_THRESHOLD_DZD = DELIVERY_CONFIG.freeDeliveryThresholdDzd;
 export const MIN_ORDER_DZD = DELIVERY_CONFIG.minOrderDzd;
 
-export function getRestaurantOpenStatus(now: Date = new Date()): {
+export function getRestaurantOpenStatus(
+  now: Date = new Date(),
+  openHours?: { openHourSatThu?: number; openHourFri?: number }
+): {
   isOpen: boolean;
   nextOpenText: { ar: string; fr: string };
 } {
   const day = now.getDay(); // 0 = Sun, 5 = Fri, 6 = Sat
   const hour = now.getHours();
   const isFriday = day === 5;
-  const openHour = isFriday ? 14 : 11;
+  const satThuHour = openHours?.openHourSatThu ?? 11;
+  const friHour = openHours?.openHourFri ?? 14;
+  const openHour = isFriday ? friHour : satThuHour;
+  const formattedHour = `${String(openHour).padStart(2, '0')}:00`;
 
   // Open from openHour:00 until 00:00 (23:59)
   const isOpen = hour >= openHour && hour < 24;
 
   const nextOpenText = isFriday
-    ? { ar: 'يفتح الجمعة الساعة 14:00', fr: 'Ouvre vendredi à 14:00' }
-    : { ar: 'يفتح اليوم الساعة 11:00', fr: 'Ouvre à 11:00' };
+    ? { ar: `يفتح الجمعة الساعة ${formattedHour}`, fr: `Ouvre vendredi à ${formattedHour}` }
+    : { ar: `يفتح اليوم الساعة ${formattedHour}`, fr: `Ouvre à ${formattedHour}` };
 
   return { isOpen, nextOpenText };
 }
@@ -68,30 +74,36 @@ export function removeFromCart(cart: CartItem[], itemId: string): CartItem[] {
 
 export function calculateCartTotals(
   cart: CartItem[],
-  fulfillmentType: FulfillmentType
+  fulfillmentType: FulfillmentType,
+  deliveryOverrides?: {
+    deliveryFeeDzd?: number;
+    freeDeliveryThresholdDzd?: number;
+    minOrderDzd?: number;
+  }
 ): CartTotals {
+  const fee = deliveryOverrides?.deliveryFeeDzd ?? DELIVERY_FEE_DZD;
+  const freeThreshold =
+    deliveryOverrides?.freeDeliveryThresholdDzd ?? FREE_DELIVERY_THRESHOLD_DZD;
+  const minOrder = deliveryOverrides?.minOrderDzd ?? MIN_ORDER_DZD;
+
   const itemCount = cart.reduce((sum, entry) => sum + entry.quantity, 0);
   const subtotalDzd = cart.reduce((sum, entry) => sum + entry.item.priceDzd * entry.quantity, 0);
 
   let deliveryFeeDzd = 0;
-  if (
-    fulfillmentType === 'delivery' &&
-    subtotalDzd > 0 &&
-    subtotalDzd < FREE_DELIVERY_THRESHOLD_DZD
-  ) {
-    deliveryFeeDzd = DELIVERY_FEE_DZD;
+  if (fulfillmentType === 'delivery' && subtotalDzd > 0 && subtotalDzd < freeThreshold) {
+    deliveryFeeDzd = fee;
   }
 
   const belowMinimumOrder =
-    fulfillmentType === 'delivery' && subtotalDzd > 0 && subtotalDzd < MIN_ORDER_DZD;
+    fulfillmentType === 'delivery' && subtotalDzd > 0 && subtotalDzd < minOrder;
 
   return {
     itemCount,
     subtotalDzd,
     deliveryFeeDzd,
     totalDzd: subtotalDzd + deliveryFeeDzd,
-    freeDeliveryThresholdDzd: FREE_DELIVERY_THRESHOLD_DZD,
-    minOrderDzd: MIN_ORDER_DZD,
+    freeDeliveryThresholdDzd: freeThreshold,
+    minOrderDzd: minOrder,
     belowMinimumOrder,
   };
 }

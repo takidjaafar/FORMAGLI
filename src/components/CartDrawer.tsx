@@ -11,13 +11,13 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { MENU_ITEMS, RESTAURANT_INFO } from '../data/restaurantData';
 import {
   CartItem,
   CustomerOrderForm,
   Language,
   MenuItem,
   OrderValidationErrors,
+  SiteConfig,
 } from '../types/menu';
 import {
   buildWhatsAppUrl,
@@ -29,6 +29,7 @@ import {
 interface CartDrawerProps {
   isOpen: boolean;
   lang: Language;
+  siteConfig: SiteConfig;
   cart: CartItem[];
   onClose: () => void;
   onAddToCart: (item: MenuItem) => void;
@@ -41,6 +42,7 @@ interface CartDrawerProps {
 export const CartDrawer: React.FC<CartDrawerProps> = ({
   isOpen,
   lang,
+  siteConfig,
   cart,
   onClose,
   onAddToCart,
@@ -77,7 +79,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     return null;
   }
 
-  const totals = calculateCartTotals(cart, form.fulfillmentType);
+  const totals = calculateCartTotals(cart, form.fulfillmentType, siteConfig.delivery);
   const remainingForMinOrder = Math.max(0, totals.minOrderDzd - totals.subtotalDzd);
 
   const handleSubmitOrder = (e: React.FormEvent) => {
@@ -91,7 +93,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     }
 
     const receiptText = formatWhatsAppReceipt(cart, form, totals, lang);
-    const whatsappUrl = buildWhatsAppUrl(RESTAURANT_INFO.whatsappNumber, receiptText);
+    const whatsappUrl = buildWhatsAppUrl(siteConfig.whatsappNumber, receiptText);
     setReceiptData({ text: receiptText, url: whatsappUrl });
   };
 
@@ -240,15 +242,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   : 'Ajoutez une Kesra farcie ou un sandwich Trois Fromages pour commencer.'}
               </p>
 
-              <button
-                type="button"
-                onClick={() => onAddToCart(MENU_ITEMS[0])}
-                className="mt-6 rounded-xl bg-[#F5B014] px-5 py-3 text-sm font-bold text-[#0F0F0F] transition-colors hover:bg-[#FFD15C]"
-              >
-                {isAr
-                  ? '+ أضف الأكثر طلباً: كسرة لحم و 3 أجبان'
-                  : '+ Ajouter : Kesra Viande & 3 Fromages'}
-              </button>
+              {siteConfig.menuItems[0] && (
+                <button
+                  type="button"
+                  onClick={() => onAddToCart(siteConfig.menuItems[0])}
+                  className="mt-6 rounded-xl bg-[#F5B014] px-5 py-3 text-sm font-bold text-[#0F0F0F] transition-colors hover:bg-[#FFD15C]"
+                >
+                  {isAr
+                    ? `+ أضف الأكثر طلباً: ${siteConfig.menuItems[0].name.ar}`
+                    : `+ Ajouter : ${siteConfig.menuItems[0].name.fr}`}
+                </button>
+              )}
             </div>
           ) : (
             /* Populated Cart + Checkout Form */

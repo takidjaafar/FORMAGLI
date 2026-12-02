@@ -1,20 +1,33 @@
 import React from 'react';
-import { MessageCircle } from 'lucide-react';
-import { RESTAURANT_INFO } from '../data/restaurantData';
-import { Language } from '../types/menu';
+import { Lock, MessageCircle } from 'lucide-react';
+import { Language, SiteConfig } from '../types/menu';
 import { buildWhatsAppUrl } from '../utils/orderLogic';
 
 interface FooterProps {
   lang: Language;
+  siteConfig: SiteConfig;
   onToggleLanguage: (nextLang: Language) => void;
+  onOpenAdmin: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
+export const Footer: React.FC<FooterProps> = ({
+  lang,
+  siteConfig,
+  onToggleLanguage,
+  onOpenAdmin,
+}) => {
   const isAr = lang === 'ar';
   const whatsappUrl = buildWhatsAppUrl(
-    RESTAURANT_INFO.whatsappNumber,
-    isAr ? 'السلام عليكم، أريد الطلب من مطعم فرمجلي' : 'Bonjour, je souhaite commander chez Fromageli'
+    siteConfig.whatsappNumber,
+    isAr
+      ? `السلام عليكم، أريد الطلب من مطعم ${siteConfig.brandAr}`
+      : `Bonjour, je souhaite commander chez ${siteConfig.brandFr}`
   );
+
+  const hoursRows = [
+    { days: isAr ? 'السبت - الخميس' : 'Samedi - Jeudi', time: siteConfig.hoursSatThuTime },
+    { days: isAr ? 'الجمعة' : 'Vendredi', time: siteConfig.hoursFriTime },
+  ];
 
   return (
     <footer className="border-t border-white/10 bg-[#0A0A0A] pb-20 pt-12 md:pb-12">
@@ -23,14 +36,14 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
           {/* Brand */}
           <div>
             <div className="text-xl font-extrabold text-white">
-              <span>فرمجلي</span>
+              <span>{siteConfig.brandAr}</span>
               <span className="mx-2 text-white/30" aria-hidden="true">|</span>
-              <span className="font-latin text-[#FFD15C]">Fromageli</span>
+              <span className="font-latin text-[#FFD15C]">{siteConfig.brandFr}</span>
             </div>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#E0E0E0]/75">
               {isAr
-                ? 'أصل الكسرة المحشية وساندويتش الثلاث أجبان في باب الزوار، الجزائر العاصمة.'
-                : 'La maison de la Kesra Farcie et des sandwichs Trois Fromages à Bab Ezzouar, Alger.'}
+                ? `أصل الكسرة المحشية وساندويتش الثلاث أجبان في ${siteConfig.addressAr}.`
+                : `La maison de la Kesra Farcie et des sandwichs Trois Fromages à ${siteConfig.addressFr}.`}
             </p>
           </div>
 
@@ -41,23 +54,23 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
             </p>
             <p>
               <a
-                href={RESTAURANT_INFO.googleMapsUrl}
+                href={siteConfig.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline-offset-4 hover:text-[#FFD15C] hover:underline"
               >
                 {isAr
-                  ? `${RESTAURANT_INFO.addressAr} | ${RESTAURANT_INFO.addressFr}`
-                  : `${RESTAURANT_INFO.addressFr} | ${RESTAURANT_INFO.addressAr}`}
+                  ? `${siteConfig.addressAr} | ${siteConfig.addressFr}`
+                  : `${siteConfig.addressFr} | ${siteConfig.addressAr}`}
               </a>
             </p>
             <p>
               <a
-                href={`tel:+${RESTAURANT_INFO.whatsappNumber}`}
+                href={`tel:+${siteConfig.whatsappNumber}`}
                 dir="ltr"
                 className="font-mono-nums font-semibold text-[#FFD15C] hover:underline"
               >
-                {RESTAURANT_INFO.displayPhone}
+                {siteConfig.displayPhone}
               </a>
             </p>
           </div>
@@ -68,11 +81,11 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
               {isAr ? 'ساعات العمل' : 'Horaires d’ouverture'}
             </p>
             <ul className="space-y-1 text-xs">
-              {RESTAURANT_INFO.hours.map((slot, i) => (
+              {hoursRows.map((slot, i) => (
                 <li key={i} className="flex items-center justify-between gap-2 md:justify-start">
-                  <span className="font-semibold text-white">{slot.days[lang]}:</span>
+                  <span className="font-semibold text-white">{slot.days}:</span>
                   <span dir="ltr" className="font-mono-nums text-[#FFD15C]">
-                    {slot.time[lang]}
+                    {slot.time}
                   </span>
                 </li>
               ))}
@@ -92,35 +105,46 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
             </a>
 
             <div className="flex flex-wrap items-center gap-4 text-sm font-semibold text-[#E0E0E0]">
-              <a
-                href={RESTAURANT_INFO.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-[#FFD15C]"
-              >
-                Instagram
-              </a>
-              <span className="text-white/20" aria-hidden="true">·</span>
-              <a
-                href={RESTAURANT_INFO.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-[#FFD15C]"
-              >
-                Facebook
-              </a>
-              <span className="text-white/20" aria-hidden="true">·</span>
-              <a
-                href={RESTAURANT_INFO.social.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-[#FFD15C]"
-              >
-                TikTok
-              </a>
+              {siteConfig.social.instagram && (
+                <a
+                  href={siteConfig.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#FFD15C]"
+                >
+                  Instagram
+                </a>
+              )}
+              {siteConfig.social.instagram && siteConfig.social.facebook && (
+                <span className="text-white/20" aria-hidden="true">·</span>
+              )}
+              {siteConfig.social.facebook && (
+                <a
+                  href={siteConfig.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#FFD15C]"
+                >
+                  Facebook
+                </a>
+              )}
+              {(siteConfig.social.instagram || siteConfig.social.facebook) &&
+                siteConfig.social.tiktok && (
+                  <span className="text-white/20" aria-hidden="true">·</span>
+                )}
+              {siteConfig.social.tiktok && (
+                <a
+                  href={siteConfig.social.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#FFD15C]"
+                >
+                  TikTok
+                </a>
+              )}
             </div>
 
-            <div className="flex items-center gap-3 text-xs text-[#E0E0E0]/70">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#E0E0E0]/70">
               <button
                 type="button"
                 onClick={() => onToggleLanguage(isAr ? 'fr' : 'ar')}
@@ -129,7 +153,17 @@ export const Footer: React.FC<FooterProps> = ({ lang, onToggleLanguage }) => {
                 {isAr ? 'Version Française' : 'النسخة العربية'}
               </button>
               <span aria-hidden="true">·</span>
-              <span>© {new Date().getFullYear()} Fromageli Alger</span>
+              <button
+                type="button"
+                data-testid="footer-admin-link"
+                onClick={onOpenAdmin}
+                className="inline-flex items-center gap-1 transition-colors hover:text-[#FFD15C]"
+              >
+                <Lock className="h-3 w-3" aria-hidden="true" />
+                <span>{isAr ? 'الإدارة' : 'Admin'}</span>
+              </button>
+              <span aria-hidden="true">·</span>
+              <span>© {new Date().getFullYear()} {siteConfig.brandFr} Alger</span>
             </div>
           </div>
         </div>

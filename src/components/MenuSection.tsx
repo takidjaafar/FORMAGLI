@@ -1,12 +1,13 @@
 import React from 'react';
 import { Minus, Plus } from 'lucide-react';
-import { MENU_CATEGORIES, MENU_ITEMS } from '../data/restaurantData';
+import { MENU_CATEGORIES } from '../data/restaurantData';
 import { CartItem, Language, MenuCategory, MenuItem } from '../types/menu';
 import { filterMenuItems } from '../utils/orderLogic';
 import { FoodVisual } from './FoodVisual';
 
 interface MenuSectionProps {
   lang: Language;
+  menuItems: MenuItem[];
   activeCategory: MenuCategory;
   onSelectCategory: (category: MenuCategory) => void;
   cart: CartItem[];
@@ -16,6 +17,7 @@ interface MenuSectionProps {
 
 export const MenuSection: React.FC<MenuSectionProps> = ({
   lang,
+  menuItems,
   activeCategory,
   onSelectCategory,
   cart,
@@ -23,7 +25,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
   onUpdateQuantity,
 }) => {
   const isAr = lang === 'ar';
-  const visibleItems = filterMenuItems(MENU_ITEMS, activeCategory);
+  const visibleItems = filterMenuItems(menuItems, activeCategory);
   const currency = isAr ? 'دج' : 'DZD';
 
   const getCartQuantity = (itemId: string): number => {
@@ -90,6 +92,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
         {visibleItems.map((item) => {
           const qtyInCart = getCartQuantity(item.id);
           const secondaryName = isAr ? item.name.fr : item.name.ar;
+          const isAvailable = item.available !== false;
 
           return (
             <article
@@ -107,7 +110,9 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                 {/* Quiet single-line metadata kicker (zero pill spam) */}
                 <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#FFD15C]/90">
                   <span className="truncate font-latin text-[#E0E0E0]/70">{secondaryName}</span>
-                  {item.tag && <span className="shrink-0 text-[#FFD15C]">{item.tag[lang]}</span>}
+                  {item.tag?.ar || item.tag?.fr ? (
+                    <span className="shrink-0 text-[#FFD15C]">{item.tag[lang]}</span>
+                  ) : null}
                 </div>
 
                 <h3 className="mt-1.5 text-lg font-bold leading-snug text-white">
@@ -125,7 +130,11 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                     <span className="text-xs font-semibold text-[#E0E0E0]">{currency}</span>
                   </div>
 
-                  {qtyInCart === 0 ? (
+                  {!isAvailable ? (
+                    <span className="rounded-lg border border-white/10 bg-[#0F0F0F] px-3 py-1.5 text-xs font-bold text-[#E0E0E0]/60">
+                      {isAr ? 'غير متوفر حالياً' : 'Indisponible'}
+                    </span>
+                  ) : qtyInCart === 0 ? (
                     <button
                       type="button"
                       onClick={() => onAddToCart(item)}

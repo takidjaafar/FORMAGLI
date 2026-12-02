@@ -1,11 +1,11 @@
 import React from 'react';
 import { MessageCircle, ShoppingBag, UtensilsCrossed } from 'lucide-react';
-import { RESTAURANT_INFO } from '../data/restaurantData';
 import { Language } from '../types/menu';
 import { buildWhatsAppUrl } from '../utils/orderLogic';
 
 interface MobileBottomBarProps {
   lang: Language;
+  whatsappNumber: string;
   itemCount: number;
   subtotalDzd: number;
   onOpenCart: () => void;
@@ -13,6 +13,7 @@ interface MobileBottomBarProps {
 
 export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
   lang,
+  whatsappNumber,
   itemCount,
   subtotalDzd,
   onOpenCart,
@@ -20,7 +21,7 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
   const isAr = lang === 'ar';
   const currency = isAr ? 'دج' : 'DZD';
   const whatsappHref = buildWhatsAppUrl(
-    RESTAURANT_INFO.whatsappNumber,
+    whatsappNumber,
     isAr ? 'السلام عليكم، أريد الطلب من فرمجلي' : 'Bonjour, je souhaite commander chez Fromageli'
   );
 

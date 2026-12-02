@@ -1,15 +1,20 @@
 import React from 'react';
 import { ExternalLink, Star } from 'lucide-react';
-import { CUSTOMER_REVIEWS, RESTAURANT_INFO } from '../data/restaurantData';
-import { Language } from '../types/menu';
+import { Language, Review } from '../types/menu';
 
 interface ReviewsSectionProps {
   lang: Language;
+  reviews: Review[];
+  googleReviewsUrl: string;
 }
 
-export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
+export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
+  lang,
+  reviews,
+  googleReviewsUrl,
+}) => {
   const isAr = lang === 'ar';
-  const hasGoogleReviewsUrl = Boolean(RESTAURANT_INFO.googleReviewsUrl.trim());
+  const hasGoogleReviewsUrl = Boolean(googleReviewsUrl.trim());
 
   return (
     <section
@@ -29,7 +34,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
 
           {hasGoogleReviewsUrl && (
             <a
-              href={RESTAURANT_INFO.googleReviewsUrl}
+              href={googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[#F5B014]/60 bg-[#1A1A1A] px-4 py-2.5 text-xs font-bold text-[#FFD15C] transition-colors hover:border-[#FFD15C] hover:bg-[#F5B014]/15"
@@ -41,7 +46,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
-          {CUSTOMER_REVIEWS.map((review) => (
+          {reviews.map((review) => (
             <article
               key={review.id}
               className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#1A1A1A] p-6 transition-colors duration-200 hover:border-[#F5B014]/45"

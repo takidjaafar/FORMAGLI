@@ -5,10 +5,18 @@ import { Language } from '../types/menu';
 interface NavbarProps {
   lang: Language;
   cartCount: number;
+  brandAr: string;
+  brandFr: string;
   onOpenCart: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ lang, cartCount, onOpenCart }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  lang,
+  cartCount,
+  brandAr,
+  brandFr,
+  onOpenCart,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
@@ -53,9 +61,9 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, cartCount, onOpenCart }) =
             />
           </svg>
           <span>
-            <span>فرمجلي</span>
+            <span>{brandAr}</span>
             <span className="mx-1.5 text-white/30" aria-hidden="true">|</span>
-            <span className="font-latin text-[#FFD15C]">Fromageli</span>
+            <span className="font-latin text-[#FFD15C]">{brandFr}</span>
           </span>
         </a>
 

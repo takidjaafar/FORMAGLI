@@ -1,0 +1,254 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 4.1: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Global hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email is string &&
+        request.auth.token.email.size() >= 5 &&
+        request.auth.token.email.size() <= 160;
+    }
+
+    function emailToId(email) {
+      return email.lower().replace('[^a-z0-9]', '_');
+    }
+
+    function isOwner() {
+      return isVerifiedUser() &&
+        request.auth.token.email.lower() == '252534162312@univ-constantine3.dz';
+    }
+
+    function isActiveAdminInDb() {
+      return isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(emailToId(request.auth.token.email))) &&
+        get(/databases/$(database)/documents/admins/$(emailToId(request.auth.token.email))).data.active == true;
+    }
+
+    function isAdmin() {
+      return isOwner() || isActiveAdminInDb();
+    }
+
+    function isValidSocialMap(social) {
+      return social is map &&
+        social.keys().hasAll(['instagram', 'facebook', 'tiktok']) &&
+        social.keys().hasOnly(['instagram', 'facebook', 'tiktok']) &&
+        social.instagram is string && social.instagram.size() <= 300 &&
+        social.facebook is string && social.facebook.size() <= 300 &&
+        social.tiktok is string && social.tiktok.size() <= 300;
+    }
+
+    function isValidDeliveryMap(delivery) {
+      return delivery is map &&
+        delivery.keys().hasAll([
+          'deliveryFeeDzd',
+          'freeDeliveryThresholdDzd',
+          'minOrderDzd',
+          'estimatedTimeAr',
+          'estimatedTimeFr',
+          'zonesAr',
+          'zonesFr'
+        ]) &&
+        delivery.keys().hasOnly([
+          'deliveryFeeDzd',
+          'freeDeliveryThresholdDzd',
+          'minOrderDzd',
+          'estimatedTimeAr',
+          'estimatedTimeFr',
+          'zonesAr',
+          'zonesFr'
+        ]) &&
+        delivery.deliveryFeeDzd is number && delivery.deliveryFeeDzd >= 0 && delivery.deliveryFeeDzd <= 10000 &&
+        delivery.freeDeliveryThresholdDzd is number && delivery.freeDeliveryThresholdDzd >= 0 && delivery.freeDeliveryThresholdDzd <= 50000 &&
+        delivery.minOrderDzd is number && delivery.minOrderDzd >= 0 && delivery.minOrderDzd <= 20000 &&
+        delivery.estimatedTimeAr is string && delivery.estimatedTimeAr.size() >= 1 && delivery.estimatedTimeAr.size() <= 60 &&
+        delivery.estimatedTimeFr is string && delivery.estimatedTimeFr.size() >= 1 && delivery.estimatedTimeFr.size() <= 60 &&
+        delivery.zonesAr is string && delivery.zonesAr.size() >= 1 && delivery.zonesAr.size() <= 300 &&
+        delivery.zonesFr is string && delivery.zonesFr.size() >= 1 && delivery.zonesFr.size() <= 300;
+    }
+
+    function isValidMenuList(items, maxLen) {
+      return items is list &&
+        items.size() <= maxLen &&
+        (items.size() == 0 || (
+          items[0] is map &&
+          items[0].id is string && items[0].id.size() <= 80 &&
+          items[0].name is map &&
+          items[0].description is map &&
+          items[0].priceDzd is number && items[0].priceDzd >= 0 && items[0].priceDzd <= 100000
+        ));
+    }
+
+    function isValidReviewsList(reviews) {
+      return reviews is list &&
+        reviews.size() <= 12 &&
+        (reviews.size() == 0 || (
+          reviews[0] is map &&
+          reviews[0].id is string && reviews[0].id.size() <= 80 &&
+          reviews[0].rating is number && reviews[0].rating >= 1 && reviews[0].rating <= 5
+        ));
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+          'brandAr', 'brandFr', 'whatsappNumber', 'displayPhone',
+          'addressAr', 'addressFr', 'coordinatesDisplay',
+          'googleMapsUrl', 'googleMapsEmbedUrl', 'googleReviewsUrl',
+          'heroImage', 'heroTitleAr', 'heroTitleHighlightAr',
+          'heroTitleFr', 'heroTitleHighlightFr',
+          'heroSubtitleAr', 'heroSubtitleFr',
+          'openHourSatThu', 'openHourFri',
+          'hoursSatThuTime', 'hoursFriTime',
+          'social', 'delivery', 'menuItems', 'comboOffers', 'reviews',
+          'updatedAt', 'updatedByUid', 'updatedByEmail'
+        ]) &&
+        data.keys().hasOnly([
+          'brandAr', 'brandFr', 'whatsappNumber', 'displayPhone',
+          'addressAr', 'addressFr', 'coordinatesDisplay',
+          'googleMapsUrl', 'googleMapsEmbedUrl', 'googleReviewsUrl',
+          'heroImage', 'heroTitleAr', 'heroTitleHighlightAr',
+          'heroTitleFr', 'heroTitleHighlightFr',
+          'heroSubtitleAr', 'heroSubtitleFr',
+          'openHourSatThu', 'openHourFri',
+          'hoursSatThuTime', 'hoursFriTime',
+          'social', 'delivery', 'menuItems', 'comboOffers', 'reviews',
+          'updatedAt', 'updatedByUid', 'updatedByEmail'
+        ]) &&
+        data.brandAr is string && data.brandAr.size() >= 1 && data.brandAr.size() <= 60 &&
+        data.brandFr is string && data.brandFr.size() >= 1 && data.brandFr.size() <= 60 &&
+        data.whatsappNumber is string && data.whatsappNumber.size() >= 8 && data.whatsappNumber.size() <= 20 && data.whatsappNumber.matches('^[0-9]+$') &&
+        data.displayPhone is string && data.displayPhone.size() >= 8 && data.displayPhone.size() <= 30 &&
+        data.addressAr is string && data.addressAr.size() >= 2 && data.addressAr.size() <= 140 &&
+        data.addressFr is string && data.addressFr.size() >= 2 && data.addressFr.size() <= 140 &&
+        data.coordinatesDisplay is string && data.coordinatesDisplay.size() >= 2 && data.coordinatesDisplay.size() <= 60 &&
+        data.googleMapsUrl is string && data.googleMapsUrl.size() >= 10 && data.googleMapsUrl.size() <= 400 &&
+        data.googleMapsEmbedUrl is string && data.googleMapsEmbedUrl.size() >= 10 && data.googleMapsEmbedUrl.size() <= 500 &&
+        data.googleReviewsUrl is string && data.googleReviewsUrl.size() <= 400 &&
+        data.heroImage is string && data.heroImage.size() >= 2 && data.heroImage.size() <= 500 &&
+        data.heroTitleAr is string && data.heroTitleAr.size() >= 2 && data.heroTitleAr.size() <= 140 &&
+        data.heroTitleHighlightAr is string && data.heroTitleHighlightAr.size() >= 1 && data.heroTitleHighlightAr.size() <= 80 &&
+        data.heroTitleFr is string && data.heroTitleFr.size() >= 2 && data.heroTitleFr.size() <= 140 &&
+        data.heroTitleHighlightFr is string && data.heroTitleHighlightFr.size() >= 1 && data.heroTitleHighlightFr.size() <= 80 &&
+        data.heroSubtitleAr is string && data.heroSubtitleAr.size() >= 2 && data.heroSubtitleAr.size() <= 220 &&
+        data.heroSubtitleFr is string && data.heroSubtitleFr.size() >= 2 && data.heroSubtitleFr.size() <= 220 &&
+        data.openHourSatThu is number && data.openHourSatThu >= 0 && data.openHourSatThu <= 23 &&
+        data.openHourFri is number && data.openHourFri >= 0 && data.openHourFri <= 23 &&
+        data.hoursSatThuTime is string && data.hoursSatThuTime.size() >= 3 && data.hoursSatThuTime.size() <= 40 &&
+        data.hoursFriTime is string && data.hoursFriTime.size() >= 3 && data.hoursFriTime.size() <= 40 &&
+        isValidSocialMap(data.social) &&
+        isValidDeliveryMap(data.delivery) &&
+        isValidMenuList(data.menuItems, 60) &&
+        isValidMenuList(data.comboOffers, 20) &&
+        isValidReviewsList(data.reviews) &&
+        data.updatedAt is timestamp &&
+        data.updatedByUid is string && data.updatedByUid == request.auth.uid &&
+        data.updatedByEmail is string && data.updatedByEmail.size() >= 5 && data.updatedByEmail.size() <= 160;
+    }
+
+    function isValidAdminMember(data) {
+      return data.keys().hasAll([
+          'email', 'displayName', 'role', 'active',
+          'addedByUid', 'addedByEmail', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'email', 'displayName', 'role', 'active',
+          'addedByUid', 'addedByEmail', 'createdAt', 'updatedAt'
+        ]) &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.role in ['owner', 'admin'] &&
+        data.active is bool &&
+        data.addedByUid is string && data.addedByUid.size() >= 1 && data.addedByUid.size() <= 128 &&
+        data.addedByEmail is string && data.addedByEmail.size() >= 5 && data.addedByEmail.size() <= 160 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Connection health check endpoint (get only)
+    match /test/{docId} {
+      allow get: if isValidId(docId) && docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // Public storefront configuration ('main' doc only)
+    match /site_config/{configId} {
+      allow get: if isValidId(configId) && configId == 'main';
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(configId) &&
+        configId == 'main' &&
+        isValidSiteConfig(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerifiedUser() &&
+        isValidId(configId) &&
+        configId == 'main' &&
+        isValidSiteConfig(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'brandAr', 'brandFr', 'whatsappNumber', 'displayPhone',
+          'addressAr', 'addressFr', 'coordinatesDisplay',
+          'googleMapsUrl', 'googleMapsEmbedUrl', 'googleReviewsUrl',
+          'heroImage', 'heroTitleAr', 'heroTitleHighlightAr',
+          'heroTitleFr', 'heroTitleHighlightFr',
+          'heroSubtitleAr', 'heroSubtitleFr',
+          'openHourSatThu', 'openHourFri',
+          'hoursSatThuTime', 'hoursFriTime',
+          'social', 'delivery', 'menuItems', 'comboOffers', 'reviews',
+          'updatedAt', 'updatedByUid', 'updatedByEmail'
+        ]) &&
+        isAdmin();
+      allow delete: if false;
+    }
+
+    // Private Admin RBAC Registry (PII protected)
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() &&
+        isValidId(adminId) &&
+        (isOwner() || adminId == emailToId(request.auth.token.email));
+      allow list: if isOwner();
+      allow create: if isOwner() &&
+        isValidId(adminId) &&
+        isValidAdminMember(incoming()) &&
+        adminId == emailToId(incoming().email) &&
+        incoming().addedByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isOwner() &&
+        isValidId(adminId) &&
+        isValidAdminMember(incoming()) &&
+        incoming().email == existing().email &&
+        incoming().addedByUid == existing().addedByUid &&
+        incoming().addedByEmail == existing().addedByEmail &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'role', 'active', 'updatedAt'
+        ]);
+      allow delete: if isOwner() &&
+        isValidId(adminId) &&
+        adminId != emailToId('252534162312@univ-constantine3.dz');
+    }
+  }
+}

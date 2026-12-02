@@ -1,28 +1,41 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowDownLeft, ArrowDownRight, Clock, Languages, MessageCircle } from 'lucide-react';
-import { RESTAURANT_INFO } from '../data/restaurantData';
-import { Language } from '../types/menu';
+import { Language, SiteConfig } from '../types/menu';
 import { getRestaurantOpenStatus } from '../utils/orderLogic';
 
 interface HeroProps {
   lang: Language;
+  siteConfig: SiteConfig;
   onToggleLanguage: (nextLang: Language) => void;
   onOpenWhatsAppCart: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
   lang,
+  siteConfig,
   onToggleLanguage,
   onOpenWhatsAppCart,
 }) => {
   const isAr = lang === 'ar';
-  const [openStatus, setOpenStatus] = useState(() => getRestaurantOpenStatus(new Date()));
+  const [openStatus, setOpenStatus] = useState(() =>
+    getRestaurantOpenStatus(new Date(), {
+      openHourSatThu: siteConfig.openHourSatThu,
+      openHourFri: siteConfig.openHourFri,
+    })
+  );
 
   useEffect(() => {
-    const updateStatus = () => setOpenStatus(getRestaurantOpenStatus(new Date()));
+    const updateStatus = () =>
+      setOpenStatus(
+        getRestaurantOpenStatus(new Date(), {
+          openHourSatThu: siteConfig.openHourSatThu,
+          openHourFri: siteConfig.openHourFri,
+        })
+      );
+    updateStatus();
     const interval = setInterval(updateStatus, 60000);
     return () => clearInterval(interval);
-  }, []);
+  }, [siteConfig.openHourSatThu, siteConfig.openHourFri]);
 
   return (
     <section
@@ -31,7 +44,7 @@ export const Hero: React.FC<HeroProps> = ({
     >
       {/* بدل بصورة حقيقية */}
       <img
-        src={RESTAURANT_INFO.heroImage}
+        src={siteConfig.heroImage}
         alt={
           isAr
             ? 'كسرة محشية باللحم المفروم وصوص الثلاث أجبان الذائب من مطعم فرمجلي'
@@ -86,11 +99,7 @@ export const Hero: React.FC<HeroProps> = ({
               </span>
             </span>
             <span className="text-white/30" aria-hidden="true">·</span>
-            <span>
-              {isAr
-                ? 'باب الزوار، الجزائر العاصمة'
-                : 'Bab Ezzouar, Alger (16042)'}
-            </span>
+            <span>{isAr ? siteConfig.addressAr : siteConfig.addressFr}</span>
           </div>
 
           <div
@@ -134,22 +143,20 @@ export const Hero: React.FC<HeroProps> = ({
           >
             {isAr ? (
               <>
-                كسرة محشية على أصولها..{' '}
-                <span className="text-[#FFD15C]">غارقة في الفرماج!</span>
+                {siteConfig.heroTitleAr}{' '}
+                <span className="text-[#FFD15C]">{siteConfig.heroTitleHighlightAr}</span>
               </>
             ) : (
               <>
-                L’authentique Kesra Farcie..{' '}
-                <span className="text-[#FFD15C]">noyée dans le fromage !</span>
+                {siteConfig.heroTitleFr}{' '}
+                <span className="text-[#FFD15C]">{siteConfig.heroTitleHighlightFr}</span>
               </>
             )}
           </h1>
 
           {/* Concise single-line subtitle */}
           <p className="mt-5 text-base font-medium leading-relaxed text-[#E0E0E0] sm:text-lg">
-            {isAr
-              ? 'كسرة على أصولها، فرماج يذوب، توصيل سريع في باب الزوار.'
-              : 'Kesra authentique, fromage fondant, livraison rapide à Bab Ezzouar.'}
+            {isAr ? siteConfig.heroSubtitleAr : siteConfig.heroSubtitleFr}
           </p>
 
           {/* Dual CTAs Only */}

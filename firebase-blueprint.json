@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Public restaurant storefront configuration edited by owner and admins in the private dashboard.",
+      "type": "object",
+      "properties": {
+        "brandAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Arabic brand display name"
+        },
+        "brandFr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "French brand display name"
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9]+$",
+          "description": "WhatsApp international digits only"
+        },
+        "displayPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 30,
+          "description": "Formatted phone number shown in UI"
+        },
+        "addressAr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "addressFr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "coordinatesDisplay": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "googleMapsEmbedUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "googleReviewsUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "heroImage": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "heroTitleAr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "heroTitleHighlightAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "heroTitleFr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "heroTitleHighlightFr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "heroSubtitleAr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 220
+        },
+        "heroSubtitleFr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 220
+        },
+        "openHourSatThu": {
+          "type": "number",
+          "description": "Opening hour (0-23) for Saturday to Thursday"
+        },
+        "openHourFri": {
+          "type": "number",
+          "description": "Opening hour (0-23) for Friday"
+        },
+        "hoursSatThuTime": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "hoursFriTime": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "social": {
+          "type": "object",
+          "description": "Instagram, Facebook, TikTok URLs"
+        },
+        "delivery": {
+          "type": "object",
+          "description": "Delivery fees, thresholds, estimated time, and zones"
+        },
+        "menuItems": {
+          "type": "array",
+          "description": "Menu items catalog (max 60)"
+        },
+        "comboOffers": {
+          "type": "array",
+          "description": "Combo meal offers (max 20)"
+        },
+        "reviews": {
+          "type": "array",
+          "description": "Customer reviews displayed on storefront (max 12)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "brandAr",
+        "brandFr",
+        "whatsappNumber",
+        "displayPhone",
+        "addressAr",
+        "addressFr",
+        "coordinatesDisplay",
+        "googleMapsUrl",
+        "googleMapsEmbedUrl",
+        "googleReviewsUrl",
+        "heroImage",
+        "heroTitleAr",
+        "heroTitleHighlightAr",
+        "heroTitleFr",
+        "heroTitleHighlightFr",
+        "heroSubtitleAr",
+        "heroSubtitleFr",
+        "openHourSatThu",
+        "openHourFri",
+        "hoursSatThuTime",
+        "hoursFriTime",
+        "social",
+        "delivery",
+        "menuItems",
+        "comboOffers",
+        "reviews",
+        "updatedAt",
+        "updatedByUid",
+        "updatedByEmail"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized admin member invited by the site owner to manage storefront settings and menu.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "addedByEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "displayName",
+        "role",
+        "active",
+        "addedByUid",
+        "addedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/site_config/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Public restaurant storefront configuration document ('main'). Readable by anyone, writable only by verified owner/active admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Private admin access control registry keyed by sanitized lowercase email ID. Readable only by owner or self-lookup; writable only by bootstrapped owner."
+    }
+  }
+}

@@ -1,19 +1,26 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
-import { RESTAURANT_INFO } from '../data/restaurantData';
 import { Language } from '../types/menu';
 import { buildWhatsAppUrl } from '../utils/orderLogic';
 
 interface FloatingWhatsAppProps {
   lang: Language;
+  whatsappNumber: string;
+  brandAr: string;
+  brandFr: string;
 }
 
-export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang }) => {
+export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({
+  lang,
+  whatsappNumber,
+  brandAr,
+  brandFr,
+}) => {
   const isAr = lang === 'ar';
   const defaultMessage = isAr
-    ? 'السلام عليكم، أريد الاستفسار أو الطلب من مطعم فرمجلي (Fromageli).'
-    : 'Bonjour, je souhaite commander chez Fromageli.';
-  const href = buildWhatsAppUrl(RESTAURANT_INFO.whatsappNumber, defaultMessage);
+    ? `السلام عليكم، أريد الاستفسار أو الطلب من مطعم ${brandAr} (${brandFr}).`
+    : `Bonjour, je souhaite commander chez ${brandFr}.`;
+  const href = buildWhatsAppUrl(whatsappNumber, defaultMessage);
 
   return (
     <a

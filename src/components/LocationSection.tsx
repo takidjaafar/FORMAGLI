@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Clock, ExternalLink, MapPin, Navigation, Phone, Truck } from 'lucide-react';
-import { DELIVERY_CONFIG, RESTAURANT_INFO } from '../data/restaurantData';
-import { Language } from '../types/menu';
+import { Language, SiteConfig } from '../types/menu';
 
 interface LocationSectionProps {
   lang: Language;
+  siteConfig: SiteConfig;
 }
 
-export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
+export const LocationSection: React.FC<LocationSectionProps> = ({ lang, siteConfig }) => {
   const isAr = lang === 'ar';
   const currency = isAr ? 'دج' : 'DZD';
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -36,34 +36,47 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
     return () => observer.disconnect();
   }, [shouldLoadMap]);
 
+  const hoursRows = [
+    {
+      days: isAr ? 'السبت - الخميس' : 'Samedi - Jeudi',
+      time: siteConfig.hoursSatThuTime,
+    },
+    {
+      days: isAr ? 'الجمعة' : 'Vendredi',
+      time: siteConfig.hoursFriTime,
+    },
+  ];
+
   return (
     <section
       id="location"
       className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8"
     >
       <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-        {/* Embedded Google Map Card for Bab Ezzouar, Alger */}
+        {/* Embedded Google Map Card */}
         <div className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1A1A1A] lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
             <div className="flex items-center gap-2.5">
               <MapPin className="h-5 w-5 shrink-0 text-[#F5B014]" aria-hidden="true" />
               <div>
                 <h2 className="text-base font-bold text-white sm:text-lg">
-                  {isAr ? 'موقعنا في باب الزوار، الجزائر العاصمة' : 'Notre Restaurant à Bab Ezzouar, Alger'}
+                  {isAr
+                    ? `موقعنا في ${siteConfig.addressAr}`
+                    : `Notre Restaurant à ${siteConfig.addressFr}`}
                 </h2>
                 <a
-                  href={RESTAURANT_INFO.googleMapsUrl}
+                  href={siteConfig.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs text-[#E0E0E0]/85 underline-offset-4 hover:text-[#FFD15C] hover:underline"
                 >
-                  {isAr ? RESTAURANT_INFO.addressAr : RESTAURANT_INFO.addressFr}
+                  {isAr ? siteConfig.addressAr : siteConfig.addressFr}
                 </a>
               </div>
             </div>
 
             <a
-              href={RESTAURANT_INFO.googleMapsUrl}
+              href={siteConfig.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-[#F5B014] px-4 py-2 text-xs font-bold text-[#0F0F0F] transition-colors hover:bg-[#FFD15C]"
@@ -74,16 +87,16 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
             </a>
           </div>
 
-          {/* Embedded Google Maps Iframe centered on 36.717250, 3.192056 */}
+          {/* Embedded Google Maps Iframe */}
           <div ref={mapContainerRef} className="relative h-80 w-full flex-1 bg-[#111111] sm:h-96">
             {shouldLoadMap ? (
               <iframe
                 title={
                   isAr
-                    ? 'خريطة موقع مطعم فرمجلي في باب الزوار، الجزائر العاصمة'
-                    : 'Carte Google Maps de Fromageli à Bab Ezzouar, Alger'
+                    ? `خريطة موقع مطعم ${siteConfig.brandAr} في ${siteConfig.addressAr}`
+                    : `Carte Google Maps de ${siteConfig.brandFr} à ${siteConfig.addressFr}`
                 }
-                src={RESTAURANT_INFO.googleMapsEmbedUrl}
+                src={siteConfig.googleMapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
@@ -93,9 +106,7 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
               <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-[#E0E0E0]/75">
                 <MapPin className="h-8 w-8 text-[#F5B014]" aria-hidden="true" />
                 <span>
-                  {isAr
-                    ? 'باب الزوار، الجزائر العاصمة (36.717250, 3.192056)'
-                    : 'Bab Ezzouar, Alger (36.717250, 3.192056)'}
+                  {isAr ? siteConfig.addressAr : siteConfig.addressFr} ({siteConfig.coordinatesDisplay})
                 </span>
               </div>
             )}
@@ -105,22 +116,24 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#141414] px-5 py-3 text-xs">
             <div className="flex flex-wrap items-center gap-2 text-[#E0E0E0]">
               <span className="font-bold text-[#FFD15C]">
-                {isAr ? 'فرمجلي | Fromageli' : 'Fromageli | فرمجلي'}
+                {isAr
+                  ? `${siteConfig.brandAr} | ${siteConfig.brandFr}`
+                  : `${siteConfig.brandFr} | ${siteConfig.brandAr}`}
               </span>
               <span className="text-white/30" aria-hidden="true">·</span>
               <a
-                href={RESTAURANT_INFO.googleMapsUrl}
+                href={siteConfig.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline-offset-4 hover:text-[#FFD15C] hover:underline"
               >
                 {isAr
-                  ? `${RESTAURANT_INFO.addressAr} | ${RESTAURANT_INFO.addressFr}`
-                  : `${RESTAURANT_INFO.addressFr} | ${RESTAURANT_INFO.addressAr}`}
+                  ? `${siteConfig.addressAr} | ${siteConfig.addressFr}`
+                  : `${siteConfig.addressFr} | ${siteConfig.addressAr}`}
               </a>
             </div>
             <span dir="ltr" className="font-mono-nums text-[#FFD15C]/90">
-              {RESTAURANT_INFO.coordinatesDisplay}
+              {siteConfig.coordinatesDisplay}
             </span>
           </div>
         </div>
@@ -141,14 +154,14 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
 
             {/* Hours Table */}
             <dl className="mt-4 divide-y divide-white/10 border-y border-white/10">
-              {RESTAURANT_INFO.hours.map((slot, index) => (
+              {hoursRows.map((slot, index) => (
                 <div
                   key={index}
                   className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
                 >
-                  <dt className="font-bold text-white">{slot.days[lang]}</dt>
+                  <dt className="font-bold text-white">{slot.days}</dt>
                   <dd dir="ltr" className="font-mono-nums font-semibold text-[#FFD15C]">
-                    {slot.time[lang]}
+                    {slot.time}
                   </dd>
                 </div>
               ))}
@@ -169,12 +182,12 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
                     {isAr ? 'سعر التوصيل' : 'Frais de livraison'}
                   </dt>
                   <dd className="font-mono-nums font-bold text-[#FFD15C]">
-                    {DELIVERY_CONFIG.deliveryFeeDzd} {currency}
+                    {siteConfig.delivery.deliveryFeeDzd} {currency}
                     <span className="font-sans font-normal text-[#E0E0E0]/75">
                       {' '}
                       {isAr
-                        ? `(مجاني فوق ${DELIVERY_CONFIG.freeDeliveryThresholdDzd} دج)`
-                        : `(gratuit dès ${DELIVERY_CONFIG.freeDeliveryThresholdDzd} DZD)`}
+                        ? `(مجاني فوق ${siteConfig.delivery.freeDeliveryThresholdDzd} دج)`
+                        : `(gratuit dès ${siteConfig.delivery.freeDeliveryThresholdDzd} DZD)`}
                     </span>
                   </dd>
                 </div>
@@ -193,7 +206,7 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
                     {isAr ? 'الحد الأدنى للطلب' : 'Minimum de commande'}
                   </dt>
                   <dd className="font-mono-nums font-bold text-white">
-                    {DELIVERY_CONFIG.minOrderDzd} {currency}
+                    {siteConfig.delivery.minOrderDzd} {currency}
                   </dd>
                 </div>
 
@@ -202,7 +215,7 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
                     {isAr ? 'وقت التوصيل المتوقع' : 'Délai estimé'}
                   </dt>
                   <dd className="font-bold text-white">
-                    {DELIVERY_CONFIG.estimatedTime[lang]}
+                    {isAr ? siteConfig.delivery.estimatedTimeAr : siteConfig.delivery.estimatedTimeFr}
                   </dd>
                 </div>
 
@@ -211,7 +224,7 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
                     {isAr ? 'مناطق التوصيل' : 'Zones desservies'}
                   </dt>
                   <dd className="mt-1 leading-relaxed text-[#E0E0E0]/90">
-                    {DELIVERY_CONFIG.zones[lang]}
+                    {isAr ? siteConfig.delivery.zonesAr : siteConfig.delivery.zonesFr}
                   </dd>
                 </div>
               </dl>
@@ -219,7 +232,7 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
           </div>
 
           <a
-            href={`tel:+${RESTAURANT_INFO.whatsappNumber}`}
+            href={`tel:+${siteConfig.whatsappNumber}`}
             className="flex items-center justify-between rounded-xl border border-white/15 bg-[#0F0F0F] px-4 py-3.5 transition-colors hover:border-[#F5B014]/60"
           >
             <div className="flex items-center gap-3">
@@ -229,7 +242,7 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
               </span>
             </div>
             <span dir="ltr" className="font-mono-nums text-sm font-bold text-[#FFD15C]">
-              {RESTAURANT_INFO.displayPhone}
+              {siteConfig.displayPhone}
             </span>
           </a>
         </div>
