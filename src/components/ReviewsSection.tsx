@@ -48,6 +48,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
             >
               <div>
                 <div
+                  role="img"
                   className="flex items-center gap-1 text-[#F5B014]"
                   aria-label={isAr ? `${review.rating} من 5 نجوم` : `${review.rating} sur 5 étoiles`}
                 >

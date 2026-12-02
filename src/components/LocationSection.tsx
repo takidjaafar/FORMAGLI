@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Clock, ExternalLink, MapPin, Navigation, Phone, Truck } from 'lucide-react';
 import { DELIVERY_CONFIG, RESTAURANT_INFO } from '../data/restaurantData';
 import { Language } from '../types/menu';
@@ -10,6 +10,31 @@ interface LocationSectionProps {
 export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
   const isAr = lang === 'ar';
   const currency = isAr ? 'دج' : 'DZD';
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+
+  useEffect(() => {
+    const el = mapContainerRef.current;
+    if (!el || shouldLoadMap) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoadMap(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '350px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadMap]);
 
   return (
     <section
@@ -50,19 +75,30 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang }) => {
           </div>
 
           {/* Embedded Google Maps Iframe centered on 36.717250, 3.192056 */}
-          <div className="relative h-80 w-full flex-1 bg-[#111111] sm:h-96">
-            <iframe
-              title={
-                isAr
-                  ? 'خريطة موقع مطعم فرمجلي في باب الزوار، الجزائر العاصمة'
-                  : 'Carte Google Maps de Fromageli à Bab Ezzouar, Alger'
-              }
-              src={RESTAURANT_INFO.googleMapsEmbedUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-              className="h-full w-full border-0"
-            />
+          <div ref={mapContainerRef} className="relative h-80 w-full flex-1 bg-[#111111] sm:h-96">
+            {shouldLoadMap ? (
+              <iframe
+                title={
+                  isAr
+                    ? 'خريطة موقع مطعم فرمجلي في باب الزوار، الجزائر العاصمة'
+                    : 'Carte Google Maps de Fromageli à Bab Ezzouar, Alger'
+                }
+                src={RESTAURANT_INFO.googleMapsEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-[#E0E0E0]/75">
+                <MapPin className="h-8 w-8 text-[#F5B014]" aria-hidden="true" />
+                <span>
+                  {isAr
+                    ? 'باب الزوار، الجزائر العاصمة (36.717250, 3.192056)'
+                    : 'Bab Ezzouar, Alger (36.717250, 3.192056)'}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Exact GPS & Clickable Address Strip */}

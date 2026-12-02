@@ -60,9 +60,11 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
             return (
               <button
                 key={cat.id}
+                id={`menu-tab-${cat.id}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls="menu-tabpanel"
                 onClick={() => onSelectCategory(cat.id)}
                 className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-bold transition-colors duration-150 sm:text-sm ${
                   isActive
@@ -79,6 +81,9 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
 
       {/* Menu Cards Grid */}
       <div
+        id="menu-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`menu-tab-${activeCategory}`}
         data-testid="menu-grid"
         className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
       >

@@ -34,7 +34,7 @@ export const RESTAURANT_INFO = {
     tiktok: 'https://www.tiktok.com/@fromageli.dz',
   },
   // بدل بصورة حقيقية
-  heroImage: '/src/assets/images/hero_stuffed_kesra_1796136939638.jpg',
+  heroImage: '/images/hero_stuffed_kesra_1796136939638.webp',
   hours: [
     {
       days: { ar: 'السبت - الخميس', fr: 'Samedi - Jeudi' },
@@ -68,7 +68,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceDzd: 650,
     // بدل بصورة حقيقية
-    image: '/src/assets/images/kesra_viande_hachee_1796136940491.jpg',
+    image: '/src/assets/images/kesra_viande_hachee_1796136940491.webp',
     tag: { ar: 'الأكثر طلباً', fr: 'Best-seller' },
     isSignature: true,
   },
@@ -85,7 +85,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceDzd: 600,
     // بدل بصورة حقيقية
-    image: '/src/assets/images/kesra_poulet_marine_1796136940633.jpg',
+    image: '/src/assets/images/kesra_poulet_marine_1796136940633.webp',
     isSignature: true,
   },
   {
@@ -101,7 +101,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceDzd: 650,
     // بدل بصورة حقيقية
-    image: '/src/assets/images/kesra_merguez_1796136941548.jpg',
+    image: '/src/assets/images/kesra_merguez_1796136941548.webp',
     tag: { ar: 'نكهة جزائرية', fr: 'Spécialité maison' },
   },
   {
@@ -117,7 +117,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceDzd: 850,
     // بدل بصورة حقيقية
-    image: '/src/assets/images/kesra_royale_mixte_1796143662784.jpg',
+    image: '/src/assets/images/kesra_royale_mixte_1796143662784.webp',
     tag: { ar: 'حجم عائلي', fr: 'Format Royal' },
   },
   {
@@ -133,7 +133,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceDzd: 700,
     // بدل بصورة حقيقية
-    image: '/src/assets/images/sandwich_trois_fromages_1796136942559.jpg',
+    image: '/src/assets/images/sandwich_trois_fromages_1796136942559.webp',
     tag: { ar: 'توقيع الشيف', fr: 'Signature' },
     isSignature: true,
   },
@@ -150,7 +150,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceDzd: 750,
     // بدل بصورة حقيقية
-    image: '/src/assets/images/sandwich_steak_gratine_1796143663099.jpg',
+    image: '/src/assets/images/sandwich_steak_gratine_1796143663099.webp',
   },
   {
     id: 'sauce-fromagere-maison',
@@ -165,7 +165,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceDzd: 350,
     // بدل بصورة حقيقية
-    image: '/src/assets/images/sauce_fromagere_maison_1796136943585.jpg',
+    image: '/src/assets/images/sauce_fromagere_maison_1796136943585.webp',
     tag: { ar: 'صوص منزلي', fr: 'Fait maison' },
   },
   {
@@ -181,7 +181,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceDzd: 200,
     // بدل بصورة حقيقية
-    image: '/src/assets/images/citronnade_menthe_dark_1796143662469.jpg',
+    image: '/src/assets/images/citronnade_menthe_dark_1796143662469.webp',
   },
   {
     id: 'boisson-fraiche',
@@ -196,7 +196,7 @@ export const MENU_ITEMS: MenuItem[] = [
     },
     priceDzd: 120,
     // بدل بصورة حقيقية
-    image: '/src/assets/images/boisson_fraiche_dark_1796143664662.jpg',
+    image: '/src/assets/images/boisson_fraiche_dark_1796143664662.webp',
   },
 ];
 
@@ -214,7 +214,7 @@ export const COMBO_OFFERS: MenuItem[] = [
     },
     priceDzd: 950,
     // بدل بصورة حقيقية
-    image: '/src/assets/images/combo_solo_box_1796143664117.jpg',
+    image: '/src/assets/images/combo_solo_box_1796143664117.webp',
     tag: { ar: 'وفر 120 دج', fr: 'Économie 120 DZD' },
   },
   {

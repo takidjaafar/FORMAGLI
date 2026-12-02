@@ -116,7 +116,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   return (
     <div
       className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"
-      role="presentation"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -127,14 +126,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={isAr ? 'سلة الطلبات وإرسال الطلب عبر واتساب' : 'Panier et commande WhatsApp'}
+        aria-labelledby="cart-drawer-title"
         className="fixed inset-y-0 right-0 flex h-full w-full max-w-md flex-col border-l border-white/15 bg-[#121212] text-white shadow-2xl"
       >
         {/* Drawer Header */}
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-[#F5B014]" aria-hidden="true" />
-            <h2 className="text-lg font-extrabold text-white">
+            <h2 id="cart-drawer-title" className="text-lg font-extrabold text-white">
               {isAr ? 'سلة طلباتك' : 'Votre Commande'}
             </h2>
             {totals.itemCount > 0 && (

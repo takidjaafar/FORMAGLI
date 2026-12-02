@@ -40,6 +40,8 @@ export const Hero: React.FC<HeroProps> = ({
         loading="eager"
         fetchPriority="high"
         decoding="async"
+        width={880}
+        height={491}
         referrerPolicy="no-referrer"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
       />

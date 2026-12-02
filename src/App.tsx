@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { CartDrawer } from './components/CartDrawer';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { CombosSection } from './components/CombosSection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
@@ -12,6 +11,10 @@ import { Navbar } from './components/Navbar';
 import { ReviewsSection } from './components/ReviewsSection';
 import { WhyFromageli } from './components/WhyFromageli';
 import { CartItem, Language, MenuCategory, MenuItem } from './types/menu';
+
+const CartDrawer = lazy(() =>
+  import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
+);
 import {
   addToCart,
   calculateCartTotals,
@@ -27,12 +30,20 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title =
+    const nextDir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (document.documentElement.lang !== lang) {
+      document.documentElement.lang = lang;
+    }
+    if (document.documentElement.dir !== nextDir) {
+      document.documentElement.dir = nextDir;
+    }
+    const nextTitle =
       lang === 'ar'
         ? 'Fromageli | فرمجلي - كسرة محشية في باب الزوار'
         : 'Fromageli | فرمجلي - Kesra Farcie à Bab Ezzouar';
+    if (document.title !== nextTitle) {
+      document.title = nextTitle;
+    }
   }, [lang]);
 
   const totals = calculateCartTotals(cart, 'delivery');
@@ -109,17 +120,21 @@ export default function App() {
         onOpenCart={() => setIsCartOpen(true)}
       />
 
-      <CartDrawer
-        isOpen={isCartOpen}
-        lang={lang}
-        cart={cart}
-        onClose={() => setIsCartOpen(false)}
-        onAddToCart={handleAddToCart}
-        onUpdateQuantity={handleUpdateQuantity}
-        onUpdateNote={handleUpdateNote}
-        onRemoveItem={handleRemoveItem}
-        onClearCart={handleClearCart}
-      />
+      {isCartOpen && (
+        <Suspense fallback={null}>
+          <CartDrawer
+            isOpen={isCartOpen}
+            lang={lang}
+            cart={cart}
+            onClose={() => setIsCartOpen(false)}
+            onAddToCart={handleAddToCart}
+            onUpdateQuantity={handleUpdateQuantity}
+            onUpdateNote={handleUpdateNote}
+            onRemoveItem={handleRemoveItem}
+            onClearCart={handleClearCart}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
