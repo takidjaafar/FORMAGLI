@@ -36,14 +36,14 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang, siteConf
     return () => observer.disconnect();
   }, [shouldLoadMap]);
 
+  const is247 =
+    (siteConfig.openHourSatThu === 0 && siteConfig.openHourFri === 0) ||
+    siteConfig.hoursSatThuTime.includes('24/7');
+
   const hoursRows = [
     {
-      days: isAr ? 'السبت - الخميس' : 'Samedi - Jeudi',
-      time: siteConfig.hoursSatThuTime,
-    },
-    {
-      days: isAr ? 'الجمعة' : 'Vendredi',
-      time: siteConfig.hoursFriTime,
+      days: isAr ? 'كل الأيام (مفتوح كل وقت)' : 'Tous les jours (7j/7)',
+      time: is247 ? '24/7' : siteConfig.hoursSatThuTime,
     },
   ];
 
@@ -149,7 +149,13 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ lang, siteConf
             </div>
 
             <h3 className="mt-2 text-2xl font-extrabold text-white">
-              {isAr ? 'نستقبلكم طيلة أيام الأسبوع' : 'Ouvert 7 jours sur 7'}
+              {is247
+                ? isAr
+                  ? 'مفتوح كل وقت · 24/7'
+                  : 'Ouvert 24h/24 · 7j/7'
+                : isAr
+                  ? 'نستقبلكم طيلة أيام الأسبوع'
+                  : 'Ouvert 7 jours sur 7'}
             </h3>
 
             {/* Hours Table */}

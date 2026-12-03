@@ -23,26 +23,32 @@ import {
   validateAdminInviteEmail,
 } from './siteConfigLogic';
 
-test('getRestaurantOpenStatus reflects Sat-Thu 11:00-00:00 and Fri 14:00-00:00 schedule', () => {
-  // Saturday 10:30 -> Closed (opens at 11:00)
+test('getRestaurantOpenStatus defaults to 24/7 and honors custom admin hours', () => {
+  // Default 24/7 schedule is open at all hours including late night & Friday morning
+  const lateNight = new Date('2026-05-02T03:15:00');
   const satMorning = new Date('2026-05-02T10:30:00');
-  assert.equal(getRestaurantOpenStatus(satMorning).isOpen, false);
-
-  // Saturday 11:05 -> Open
-  const satOpen = new Date('2026-05-02T11:05:00');
-  assert.equal(getRestaurantOpenStatus(satOpen).isOpen, true);
-
-  // Friday 13:30 -> Closed (opens at 14:00)
   const friEarly = new Date('2026-05-01T13:30:00');
-  assert.equal(getRestaurantOpenStatus(friEarly).isOpen, false);
-
-  // Friday 14:15 -> Open
-  const friOpen = new Date('2026-05-01T14:15:00');
-  assert.equal(getRestaurantOpenStatus(friOpen).isOpen, true);
+  assert.equal(getRestaurantOpenStatus(lateNight).isOpen, true);
+  assert.equal(getRestaurantOpenStatus(satMorning).isOpen, true);
+  assert.equal(getRestaurantOpenStatus(friEarly).isOpen, true);
 
   // Custom opening hours override from Admin Dashboard
   assert.equal(
-    getRestaurantOpenStatus(satMorning, { openHourSatThu: 10, openHourFri: 15 }).isOpen,
+    getRestaurantOpenStatus(satMorning, { openHourSatThu: 11, openHourFri: 14 }).isOpen,
+    false
+  );
+  assert.equal(
+    getRestaurantOpenStatus(friEarly, { openHourSatThu: 11, openHourFri: 14 }).isOpen,
+    false
+  );
+  const satOpen = new Date('2026-05-02T11:05:00');
+  const friOpen = new Date('2026-05-01T14:15:00');
+  assert.equal(
+    getRestaurantOpenStatus(satOpen, { openHourSatThu: 11, openHourFri: 14 }).isOpen,
+    true
+  );
+  assert.equal(
+    getRestaurantOpenStatus(friOpen, { openHourSatThu: 11, openHourFri: 14 }).isOpen,
     true
   );
 });

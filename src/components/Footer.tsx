@@ -24,9 +24,15 @@ export const Footer: React.FC<FooterProps> = ({
       : `Bonjour, je souhaite commander chez ${siteConfig.brandFr}`
   );
 
+  const is247 =
+    (siteConfig.openHourSatThu === 0 && siteConfig.openHourFri === 0) ||
+    siteConfig.hoursSatThuTime.includes('24/7');
+
   const hoursRows = [
-    { days: isAr ? 'السبت - الخميس' : 'Samedi - Jeudi', time: siteConfig.hoursSatThuTime },
-    { days: isAr ? 'الجمعة' : 'Vendredi', time: siteConfig.hoursFriTime },
+    {
+      days: isAr ? 'مفتوح كل وقت' : 'Ouvert 7j/7',
+      time: is247 ? '24/7' : siteConfig.hoursSatThuTime,
+    },
   ];
 
   return (

@@ -24,12 +24,12 @@ export function getRestaurantOpenStatus(
   const day = now.getDay(); // 0 = Sun, 5 = Fri, 6 = Sat
   const hour = now.getHours();
   const isFriday = day === 5;
-  const satThuHour = openHours?.openHourSatThu ?? 11;
-  const friHour = openHours?.openHourFri ?? 14;
+  const satThuHour = openHours?.openHourSatThu ?? 0;
+  const friHour = openHours?.openHourFri ?? 0;
   const openHour = isFriday ? friHour : satThuHour;
   const formattedHour = `${String(openHour).padStart(2, '0')}:00`;
 
-  // Open from openHour:00 until 00:00 (23:59)
+  // Open from openHour:00 until 00:00 (23:59); 0 means open 24/7
   const isOpen = hour >= openHour && hour < 24;
 
   const nextOpenText = isFriday

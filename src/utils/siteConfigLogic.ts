@@ -56,10 +56,10 @@ export function getDefaultSiteConfig(): SiteConfig {
     heroTitleHighlightFr: 'noyée dans le fromage !',
     heroSubtitleAr: 'كسرة على أصولها، فرماج يذوب، توصيل سريع في باب الزوار.',
     heroSubtitleFr: 'Kesra authentique, fromage fondant, livraison rapide à Bab Ezzouar.',
-    openHourSatThu: 11,
-    openHourFri: 14,
+    openHourSatThu: 0,
+    openHourFri: 0,
     hoursSatThuTime: RESTAURANT_INFO.hours[0].time.ar,
-    hoursFriTime: RESTAURANT_INFO.hours[1].time.ar,
+    hoursFriTime: RESTAURANT_INFO.hours[0].time.ar,
     social: {
       instagram: RESTAURANT_INFO.social.instagram,
       facebook: RESTAURANT_INFO.social.facebook,
@@ -273,8 +273,8 @@ export function sanitizeSiteConfigForFirestore(
       SITE_CONFIG_LIMITS.heroSubtitleMax,
       defaults.heroSubtitleFr
     ),
-    openHourSatThu: clampNumber(config.openHourSatThu, 0, 23, 11),
-    openHourFri: clampNumber(config.openHourFri, 0, 23, 14),
+    openHourSatThu: clampNumber(config.openHourSatThu, 0, 23, 0),
+    openHourFri: clampNumber(config.openHourFri, 0, 23, 0),
     hoursSatThuTime: clampString(
       config.hoursSatThuTime,
       SITE_CONFIG_LIMITS.hoursTimeMax,

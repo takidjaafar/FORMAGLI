@@ -37,12 +37,8 @@ export const RESTAURANT_INFO = {
   heroImage: '/images/hero_stuffed_kesra_1796136939638.webp',
   hours: [
     {
-      days: { ar: 'السبت - الخميس', fr: 'Samedi - Jeudi' },
-      time: { ar: '11:00 - 00:00', fr: '11:00 - 00:00' },
-    },
-    {
-      days: { ar: 'الجمعة', fr: 'Vendredi' },
-      time: { ar: '14:00 - 00:00', fr: '14:00 - 00:00' },
+      days: { ar: 'كل الأيام (مفتوح كل وقت)', fr: 'Tous les jours (7j/7)' },
+      time: { ar: '24/7', fr: '24/7' },
     },
   ],
 };

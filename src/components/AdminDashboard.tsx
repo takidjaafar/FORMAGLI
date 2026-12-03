@@ -1217,10 +1217,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   {isAr ? 'أوقات العمل وحالة الفتح التلقائية' : 'Horaires & statut automatique'}
                 </h2>
               </div>
-              <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-4">
+              <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div>
                   <label className={labelClass}>
-                    {isAr ? 'ساعة الفتح (السبت - الخميس)' : 'Heure ouverture (Sam-Jeu)'}
+                    {isAr
+                      ? 'ساعة الفتح لكل الأيام (0 = مفتوح كل وقت 24/7)'
+                      : 'Heure d’ouverture (0 = Ouvert 24/7)'}
                   </label>
                   <input
                     dir="ltr"
@@ -1229,56 +1231,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     max={23}
                     className={inputClass}
                     value={draft.openHourSatThu}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      const nextHour = Math.min(23, Math.max(0, Number(e.target.value) || 0));
                       updateDraft((p) => ({
                         ...p,
-                        openHourSatThu: Math.min(23, Math.max(0, Number(e.target.value) || 0)),
-                      }))
-                    }
+                        openHourSatThu: nextHour,
+                        openHourFri: nextHour,
+                      }));
+                    }}
                   />
                 </div>
                 <div>
                   <label className={labelClass}>
-                    {isAr ? 'نص التوقيت (السبت - الخميس)' : 'Texte horaire (Sam-Jeu)'}
+                    {isAr ? 'نص التوقيت الظاهر في الموقع' : 'Texte horaire affiché'}
                   </label>
                   <input
                     dir="ltr"
                     className={inputClass}
                     value={draft.hoursSatThuTime}
                     onChange={(e) =>
-                      updateDraft((p) => ({ ...p, hoursSatThuTime: e.target.value }))
-                    }
-                  />
-                </div>
-                <div>
-                  <label className={labelClass}>
-                    {isAr ? 'ساعة الفتح (الجمعة)' : 'Heure ouverture (Vendredi)'}
-                  </label>
-                  <input
-                    dir="ltr"
-                    type="number"
-                    min={0}
-                    max={23}
-                    className={inputClass}
-                    value={draft.openHourFri}
-                    onChange={(e) =>
                       updateDraft((p) => ({
                         ...p,
-                        openHourFri: Math.min(23, Math.max(0, Number(e.target.value) || 0)),
+                        hoursSatThuTime: e.target.value,
+                        hoursFriTime: e.target.value,
                       }))
-                    }
-                  />
-                </div>
-                <div>
-                  <label className={labelClass}>
-                    {isAr ? 'نص التوقيت (الجمعة)' : 'Texte horaire (Vendredi)'}
-                  </label>
-                  <input
-                    dir="ltr"
-                    className={inputClass}
-                    value={draft.hoursFriTime}
-                    onChange={(e) =>
-                      updateDraft((p) => ({ ...p, hoursFriTime: e.target.value }))
                     }
                   />
                 </div>

@@ -90,9 +90,13 @@ export const Hero: React.FC<HeroProps> = ({
               <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>
                 {openStatus.isOpen
-                  ? isAr
-                    ? 'مفتوح الآن'
-                    : 'Ouvert maintenant'
+                  ? siteConfig.openHourSatThu === 0 && siteConfig.openHourFri === 0
+                    ? isAr
+                      ? 'مفتوح 24/7'
+                      : 'Ouvert 24/7'
+                    : isAr
+                      ? 'مفتوح الآن'
+                      : 'Ouvert maintenant'
                   : isAr
                     ? `مغلق الآن · ${openStatus.nextOpenText.ar}`
                     : `Fermé · ${openStatus.nextOpenText.fr}`}
